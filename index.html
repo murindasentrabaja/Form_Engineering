@@ -55,22 +55,23 @@ tfoot td{background:var(--tint);font-weight:700;padding:8px;color:var(--blue)}.s
 .gt{position:relative;height:14px;background:var(--tint);border-radius:7px;margin:3px 0 7px}.gt i{position:absolute;top:2px;bottom:2px;border-radius:6px;background:linear-gradient(90deg,var(--b2),var(--blue))}
 .bar{position:sticky;bottom:16px;z-index:8;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:100%;margin:22px auto 0;padding:9px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:8px;box-shadow:0 12px 34px -10px rgba(15,27,51,.4)}
 #msg{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);padding:10px 20px;background:var(--ink);color:#fff;border-radius:8px;display:none;z-index:20}
-@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.doc{padding:20px 16px}.row{grid-template-columns:1fr 1fr}.kop{grid-template-columns:1fr 1fr}.kop h1{grid-column:1/-1;order:3;border-top:1px solid #b7c4dc}.kop .k1{border-right:0}}
-@media(max-width:480px){.fg{grid-template-columns:1fr}}
+@media screen and (max-width:760px){.fg{grid-template-columns:1fr 1fr}.doc{padding:20px 16px}.row{grid-template-columns:1fr 1fr}.kop{grid-template-columns:1fr 1fr}.kop h1{grid-column:1/-1;order:3;border-top:1px solid #b7c4dc}.kop .k1{border-right:0}}
+@media screen and (max-width:480px){.fg{grid-template-columns:1fr}}
 @media print{.top,.bar,.no-print,#msg,#busy{display:none!important}}
 /* ---- mode cetak: gaya formulir resmi ---- */
 body.pr{background:#fff;font-size:10px;line-height:1.3;color:#000}
 .pr #busy,.pr .fg>div.stf{display:none!important}
 .pr .wrap{max-width:none;padding:0}.pr .doc{box-shadow:none;border-radius:0;padding:0}
 .pr .kop{grid-template-columns:150px 1fr 165px;border:1px solid #5f6b84;border-radius:0;margin-bottom:8px}
-.pr .kop .k1{padding:6px 10px;border-color:#5f6b84}.pr .kop img{height:32px}.pr .kop h1{font-size:14px;padding:6px 10px}
+.pr .kop .k1{padding:6px 10px;border-color:#5f6b84}.pr .kop img{height:32px}.pr .kop h1{grid-column:auto;order:0;border-top:0;font-size:14px;padding:6px 10px}.pr .kop .k1{border-right:1px solid #5f6b84}
 .pr .idn{border-color:#5f6b84;font-size:9.5px}.pr .idn div{padding:3px 8px}.pr .idn div+div{border-color:#5f6b84}
 .pr .fg{grid-template-columns:1fr 1fr;gap:0 22px;margin-bottom:2px}.pr.ls .fg{grid-template-columns:repeat(3,1fr)}
 .pr .fg>div{display:grid;grid-template-columns:36% 1fr;column-gap:6px;align-items:start;padding:2px 0;border-bottom:1px solid #d3d9e6}
-.pr .fg>div.full{grid-column:1/-1;grid-template-columns:18% 1fr}.pr.ls .fg>div.full{grid-template-columns:12% 1fr}
+.pr .fg>div.full{grid-column:1/-1;grid-template-columns:calc((100% - 22px)*.18) 1fr}.pr.ls .fg>div.full{grid-template-columns:calc((100% - 44px)*.12) 1fr}
 .pr label{margin:0;font-size:8.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#222}.pr label:after{content:" :"}
 .pr h2,.pr .fg h2{display:block;grid-column:1/-1;margin:8px 0 3px;padding:3px 8px;background:var(--blue);color:#fff;font-size:9px;letter-spacing:.06em;text-transform:uppercase;break-after:avoid}.pr h2:before{display:none}
-.pr .pv{display:block;min-height:1.25em;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px}
+.pr .fg>div.full.ta{grid-template-columns:1fr;row-gap:3px;border-bottom:0;padding:3px 0}.pr .full.ta .pv{border:.6px solid #5f6b84;padding:4px 6px}
+.pr .pv{display:block;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px}
 .pr .tw{border:0;border-radius:0;overflow:visible;margin:3px 0 6px}.pr table{width:100%;font-size:9.5px;border-collapse:collapse}
 .pr th,.pr td{min-width:0!important;border:.6px solid #5f6b84;padding:2px 3px;position:static}
 .pr th{background:#dde5f3;color:#0b2a66;font-size:8.5px;text-align:center;vertical-align:middle}
@@ -206,7 +207,7 @@ const inp = (x, val, attrs, ro) => {
   if (x.t === 'area') return `<textarea rows="${x.rows || 3}" ${a}>${v}</textarea>`;
   return `<input type="${x.t === 'date' ? 'date' : x.t === 'num' && !ro ? 'number" step="any' : 'text'}" value="${v}" ${a}>`;
 };
-const fieldH = x => (x.h ? `<h2 class="full">${esc(x.h)}</h2>` : '') + `<div class="${x.full ? 'full' : ''}"><label>${esc(x.l)}</label>${inp(x, S.v[x.k], `data-k="${x.k}"`, !!x.calc || x.ro)}</div>`;
+const fieldH = x => (x.h ? `<h2 class="full">${esc(x.h)}</h2>` : '') + `<div class="${x.full ? 'full' : ''}${x.t === 'area' ? ' ta' : ''}"><label>${esc(x.l)}</label>${inp(x, S.v[x.k], `data-k="${x.k}"`, !!x.calc || x.ro)}</div>`;
 function tableH(T) {
   const cols = T.cols.filter(c => !c.hide); let last = null;
   const body = S.t[T.k].map((r, i) => {
@@ -309,7 +310,7 @@ function fitPrint() {
   document.body.classList.add('pr');
   $$('.doc input,.doc textarea,.doc select').forEach(e => {
     let t = e.value; if (e.tagName === 'SELECT') t = e.selectedOptions[0] ? e.selectedOptions[0].text : ''; else if (e.type === 'date') t = dmy(t); else if (e.type === 'number' && t !== '') t = fmt(parseFloat(t));
-    const sp = document.createElement('span'); sp.className = 'pv' + (e.className ? ' ' + e.className : '') + ((e.type === 'number' || (e.readOnly && /^-?[\d.,]+$/.test(t))) ? ' n' : ''); sp.dataset.pv = 1; sp.textContent = t; e.after(sp); e.hidden = true;
+    const sp = document.createElement('span'); sp.className = 'pv' + (e.className ? ' ' + e.className : '') + ((e.type === 'number' || (e.readOnly && /^-?[\d.,]+$/.test(t))) ? ' n' : ''); sp.dataset.pv = 1; if (e.tagName === 'TEXTAREA') sp.style.minHeight = (Math.max(+e.rows || 3, 4) * 1.45) + 'em'; sp.textContent = t; e.after(sp); e.hidden = true;
   });
   $$('.doc .tw table').forEach(t => {                                   // lebar minimum (semua teks dibungkus) -> skala agar pas lebar kertas
     t.style.zoom = ''; t.style.width = '1px'; const m = t.offsetWidth, z = Math.min(1, avail / m * 0.995);
