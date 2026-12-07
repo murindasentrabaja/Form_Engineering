@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Formulir Engineering — PT Murinda Sentra Baja</title>
 <style id="pgs">@page{size:A4 portrait;margin:8mm}</style>
 <style>
@@ -87,6 +88,41 @@ body.pr{background:#fff;font-size:10px;line-height:1.3;color:#000}
 .pr .sg .nm{order:3;margin:auto 10px 0;padding-top:2px;border-top:1px solid #000;font-weight:700}.pr .sg b{order:4;font-size:9.5px;color:#000}
 .pr .sg .tg{order:5;padding:0 0 4px;font-size:9px}.pr .sg .tg:not(:empty):before{content:"Tanggal: "}
 .pr .pv:empty:before{content:"\200b"}
+
+.fx{display:none!important}body.pr .fx{display:grid!important}
+@keyframes fl{0%{background:#ffe9a8;box-shadow:0 0 0 4px rgba(250,204,21,.35)}}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}
+@media screen{
+:root{--bd:#dbe4f4}
+body{background:radial-gradient(1000px 500px at 85% -10%,#cfe0ff,transparent 60%),radial-gradient(800px 400px at -10% 8%,#ffe3e5,transparent 55%),var(--bg)}
+.top{box-shadow:0 8px 24px -18px rgba(15,27,51,.35)}
+.hero{position:relative;overflow:hidden;padding:36px 38px;border-radius:22px;background:linear-gradient(120deg,#0b3585,#2563d6 62%,#5b9bff);box-shadow:0 26px 50px -26px rgba(13,63,147,.75)}
+.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%);pointer-events:none}
+.hero h1{font-size:32px}
+.hero input{padding:14px 20px 14px 46px;border-radius:14px;transition:.2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2364718a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 16px center no-repeat}
+.hero input:focus{outline:0;box-shadow:0 0 0 4px rgba(255,255,255,.4)}
+.card,.row{border:1px solid transparent}.card{border-radius:16px}
+.card:hover,.row:hover{border-color:#bcd0f5}.card:hover{transform:translateY(-4px)}
+.card:after{content:"→";margin-left:auto;color:var(--b2);font-weight:700;opacity:0;transform:translateX(-6px);transition:.2s}.card:hover:after{opacity:1;transform:none}
+.ic{background:linear-gradient(135deg,#e8f0ff,#d3e2ff);font-size:20px}
+body:not(.pr) .doc{border-radius:22px;padding:36px 40px}
+body:not(.pr) .fg input,body:not(.pr) .fg select,body:not(.pr) .fg textarea{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:11px 14px;box-shadow:0 1px 2px rgba(15,27,51,.04)}
+body:not(.pr) .fg input:hover,body:not(.pr) .fg select:hover{border-color:#b3c6ee}
+body:not(.pr) .fg input:focus,body:not(.pr) .fg select:focus,body:not(.pr) .fg textarea:focus{border-color:var(--b2)}
+body:not(.pr) .fg input[readonly]{background:linear-gradient(135deg,#eef3fd,#e3ecff);border-color:#d0defa}
+.fl{animation:fl .9s ease}
+body:not(.pr) .fg h2{cursor:pointer;user-select:none;padding:10px 14px;margin:20px 0 2px;border-radius:12px;background:linear-gradient(90deg,var(--tint),transparent);transition:.15s}
+body:not(.pr) .fg h2:hover{background:var(--tint)}
+body:not(.pr) .fg h2:after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .2s}
+body:not(.pr) .fg h2.cl:after{transform:rotate(-90deg)}
+.bar{align-items:center;border-radius:999px;padding:8px 10px;border:1px solid var(--line);box-shadow:0 16px 40px -14px rgba(15,27,51,.45)}.bar .btn{border-radius:999px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--blue);font-size:12px;font-weight:600;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:#22c55e}.chip em{font-style:normal}.chip.d i{background:#f59e0b}
+.pbar{width:70px;height:6px;border-radius:3px;background:#dfe7f6;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b2),var(--blue));transition:width .3s}
+#msg{animation:up .25s;border-radius:999px}
+.sg>div{transition:.15s}.sg>div:hover{border-color:var(--b2);background:#fafcff}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="busy"></div><div class="top"><a href="#/"><img id="lg" alt="Murinda"></a><span class="sp"></span><small id="conn"></small></div>
 <div class="wrap" id="app"></div><div id="msg"></div>
@@ -201,7 +237,7 @@ function recalc() {
   }
 }
 function paintCalc() {
-  $$('[data-calc]').forEach(e => { const t = e.dataset.t, v = t ? S.t[t][+e.dataset.r][e.dataset.c] : S.v[e.dataset.k], x = t ? null : S.f.fields.find(y => y.k === e.dataset.k); e.value = typeof v === 'number' ? fmt(v, x && x.dp) : (v || ''); });
+  $$('[data-calc]').forEach(e => { const t = e.dataset.t, v = t ? S.t[t][+e.dataset.r][e.dataset.c] : S.v[e.dataset.k], x = t ? null : S.f.fields.find(y => y.k === e.dataset.k); const nv = typeof v === 'number' ? fmt(v, x && x.dp) : (v || ''); if (e.value !== nv) { if (e.value !== '') { e.classList.remove('fl'); void e.offsetWidth; e.classList.add('fl'); } e.value = nv; } });
   $$('[data-sum]').forEach(e => { e.textContent = fmt(S.t[e.dataset.t].reduce((a, r) => a + num0(r[e.dataset.sum]), 0)); });
   const st = $('#skor'); if (st && S.f.score) st.textContent = S.v.skor_total === '' ? '' : fmt(S.v.skor_total);
 }
@@ -334,5 +370,30 @@ function endPrint() {
   $$('.doc .tw table').forEach(t => { t.style.zoom = ''; t.style.width = ''; }); document.body.classList.remove('pr');
 }
 addEventListener('beforeprint', () => { if (S) fitPrint(); }); addEventListener('afterprint', endPrint);
+
+/* ---- tampilan modern: status simpan, progres isian, total langsung, lipat bagian, pintasan ---- */
+function paintBar() {
+  const b = $('.bar'); if (!b || !S) return;
+  if (!$('#st')) b.children[0].insertAdjacentHTML('afterend', '<span class="chip" id="st"><i></i><em></em></span><span class="pbar"><b></b></span><span class="chip" id="tt" hidden></span>');
+  const els = $$('.doc [data-k]:not([readonly]):not([data-k=status]):not([data-k=no_dok])'), n = els.filter(e => e.value !== '').length, pc = els.length ? Math.round(n / els.length * 100) : 0;
+  $('.pbar b').style.width = pc + '%'; $('.pbar').title = 'Terisi ' + n + ' dari ' + els.length + ' kolom (' + pc + '%)';
+  const st = $('#st'); st.className = 'chip' + (S.dirty ? ' d' : ''); st.lastChild.textContent = S.dirty ? 'Belum disimpan' : S.id ? 'Tersimpan' : 'Draft baru';
+  const t = S.f.fields.find(x => x.em && x.t === 'num'), tt = $('#tt'); tt.hidden = !t; if (t) tt.textContent = 'Total ' + fmt(S.v[t.k] || 0, t.dp);
+}
+{ const pc0 = paintCalc; paintCalc = function () { pc0(); paintBar(); }; }
+document.addEventListener('click', ev => {
+  const h = ev.target.closest('.fg h2'); if (!h) return;
+  const on = h.classList.toggle('cl');
+  for (let n = h.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) n.classList.toggle('fx', on);
+});
+addEventListener('keydown', ev => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') { const b = $('#sv'); if (b) { ev.preventDefault(); b.click(); } }
+  else if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { const q = $('#q'); if (q) { ev.preventDefault(); q.focus(); } }
+});
+addEventListener('beforeunload', ev => { if (S && S.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
+new MutationObserver(() => $$('a.card .ic:not([data-e])').forEach(e => {
+  const m = /#\/f\/([^/]+)$/.exec(e.closest('a').getAttribute('href')), f = m && fmOf(m[1]);
+  if (f && f.icon) { e.textContent = f.icon; e.dataset.e = 1; e.title = f.id; }
+})).observe($('#app'), { childList: true, subtree: true });
 addEventListener('hashchange', route); route();
 </script></body></html>
