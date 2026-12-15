@@ -309,6 +309,17 @@ body.pr .kop h1{font-family:Inter,var(--f);font-weight:600}
 body.pr h2,body.pr .fg h2{font-family:Inter,var(--f);font-weight:600}
 body.pr .tw th,body.pr .tw .sc th,body.pr .tw tfoot td,body.pr .tw tbody tr.sec td,body.pr .tw tbody tr.sub td{font-weight:600}
 body.pr .sg .nm{font-weight:600}
+/* -- cetak: tata letak isian rapi (label & nilai sejajar), font seragam dan ringan -- */
+body.pr{--p:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body.pr,body.pr .kop h1,body.pr h2,body.pr .fg h2,body.pr label,body.pr .pv,body.pr th,body.pr td{font-family:var(--p)}
+body.pr .fg{column-gap:16px}
+body.pr .fg>div,body.pr .fg>div.s3,body.pr .fg>div.s4{grid-template-columns:36% 1fr;align-items:baseline;padding:3px 0;min-height:23px;border:0;border-bottom:.5px solid #eceff5}
+body.pr .fg>div.em{padding:3px 0;background:none;border:0;border-bottom:.5px solid #eceff5}
+body.pr .fg>div.full:not(.ta):not(.gl){grid-template-columns:calc((100% - 16px)*.18) 1fr}
+body.pr.ls .fg>div.full:not(.ta):not(.gl){grid-template-columns:calc((100% - 32px)*.12) 1fr}
+body.pr label{font-size:9px;font-weight:500;color:#6b7690}
+body.pr .fg>div:not(.ta) .pv{font-size:9.5px;font-weight:400;color:#1f2937}
+body.pr .fg>div.em .pv{font-weight:500}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
 <div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari formulir  ( / )"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
