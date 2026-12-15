@@ -132,6 +132,38 @@ tr.sub td{background:#f6f8fc;font-weight:700;color:#14338f}tr.sub td.r{text-alig
 .pr .fg>div.full.gl{display:block;grid-column:1/-1;min-height:0;padding:5px 0 1px;border:0;font:700 10px/1.3 var(--f);color:#14338f}
 [data-add]+.fg{margin-top:22px}
 .pr tr.sub td{background:#f4f7fd;font-weight:700;color:#111827}.pr tr.sub td.r{text-align:right;padding-right:4px}
+
+/* ===== REDESAIN: kop, kolom persetujuan di kanan, tabel penilaian, catatan ===== */
+.sg{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px}.sg>div{flex:0 1 230px;width:230px;max-width:100%}
+.ptag{display:table;margin-top:3px;padding:1px 8px;border-radius:99px;background:#fff4d6;color:#8a5a00;font-size:10.5px;font-weight:600;white-space:nowrap}
+.sn{margin:10px 0 4px;padding:9px 13px;border-left:3px solid #cbd5e6;border-radius:0 8px 8px 0;background:#f8f9fd;font-size:12px;line-height:1.55;color:var(--mute)}.sn p{margin:0}.sn p+p{margin-top:2px}
+.sc td{vertical-align:middle}.sc th:nth-child(n+4),.sc td:nth-child(n+4){text-align:center}.sc td:nth-child(5){font-weight:700;font-variant-numeric:tabular-nums}
+.sc tfoot td{font-size:14px}.sc tfoot td:nth-child(n+2){text-align:center}.sc tfoot td:last-child{font-size:17px;font-weight:800}
+@media(max-width:520px){.sg>div{flex:1 1 100%;width:auto}}
+/* -- cetak / pratinjau A4 -- */
+.pr .kop{position:relative;grid-template-columns:auto 1fr auto;gap:14px;margin-bottom:12px;padding-bottom:9px;border-bottom:2px solid #14338f}
+.pr .kop::after{content:"";position:absolute;left:0;bottom:-2px;width:56px;height:2px;background:#d62839}
+.pr .kop img{height:34px}.pr .kop h1{padding-left:14px;border-left:1px solid #d5dbe8;font-size:17px;font-weight:800;color:#0f172a}.pr .kop h1:after{display:none}
+.pr .idn{gap:2px;padding:5px 10px;border:.6px solid #cbd5e6;border-radius:5px;font-size:9px}.pr .idn span{color:#667085}
+.pr .fg{gap:0 26px}.pr .fg>div,.pr .fg>div.s3,.pr .fg>div.s4{padding:4px 0;min-height:22px;border-bottom:.6px solid #e1e6f0}
+.pr label{font-size:9px;font-weight:600;color:#667085}.pr .fg>div:not(.ta) .pv{font-weight:600;color:#0f172a}
+.pr .full.ta .pv{border-color:#cbd5e6;border-radius:5px;padding:6px 8px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.5em,#edf0f6 1.5em,#edf0f6 calc(1.5em + 1px))}
+.pr .tw:has(.sc){border:.6px solid #cbd5e6;border-radius:6px;overflow:hidden}
+.pr .sc th{padding:6px 7px;border:0;background:#14338f;color:#fff;font-size:9px;font-weight:600}
+.pr .sc td{padding:6px 7px;border:0;border-top:.6px solid #dfe5ef;vertical-align:middle;font-size:10px}
+.pr .sc tbody tr:nth-child(even) td{background:#f8f9fd}
+.pr .sc th:nth-child(2),.pr .sc td:nth-child(2),.pr .sc th:nth-child(3),.pr .sc td:nth-child(3){text-align:left}
+.pr .sc th:nth-child(n+4),.pr .sc td:nth-child(n+4){text-align:center}
+.pr .sc th:first-child{width:5%}.pr .sc th:nth-child(3){width:34%}.pr .sc th:nth-child(4){width:8%}.pr .sc th:nth-child(5){width:9%}
+.pr .sc td:nth-child(5){font-weight:700}.pr .sc td .pv{font-size:10px}
+.pr .sc tfoot td{padding:8px 7px;border-top:1.5px solid #14338f;background:#eef2fb;color:#14338f;font-size:11px;text-align:center}
+.pr .sc tfoot td:first-child{text-align:left}.pr .sc tfoot td:last-child{font-size:14px;font-weight:800}
+.pr .ptag{font-size:8px;padding:0 6px}.pr .sn{margin:6px 0 4px;padding:5px 9px;border-left-width:2px;font-size:8.5px;line-height:1.5}
+.pr .sg{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:10px;margin-top:16px}
+.pr .sg>div{flex:0 1 190px;width:190px;min-width:0;min-height:100px;border:.6px solid #cbd5e6;border-radius:5px}
+.pr .sg small{padding:4px;border:0;background:#14338f;color:#fff;font-size:9px;font-weight:600;text-align:center}
+.pr .sg .nm,.pr .sg b,.pr .sg .tg{text-align:center}.pr .sg b{padding-bottom:5px;font-weight:500;color:#667085}
+.pr .full.ta label:after{content:none}.pr .full.ta label{font-size:10px;font-weight:700;color:#14338f}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
 <div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari formulir  ( / )"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
@@ -281,9 +313,11 @@ function gantt(f) {
   const a = Math.min(...rows.map(r => Date.parse(r[g.s]))), b = Math.max(...rows.map(r => Date.parse(r[g.f]))), sp = Math.max(b - a, 864e5);
   return '<h2>Bagan Jadwal</h2>' + rows.map(r => `<div style="font-size:12px">${esc(r[g.n])}</div><div class="gt"><i style="left:${(Date.parse(r[g.s]) - a) / sp * 100}%;width:${Math.max((Date.parse(r[g.f]) - Date.parse(r[g.s])) / sp * 100, 1)}%"></i></div>`).join('');
 }
+const lbl = l => { const m = /\s*\((Diisi oleh [^)]*)\)\s*$/.exec(l); return m ? esc(l.slice(0, m.index)) + '<span class="ptag">' + esc(m[1]) + '</span>' : esc(l); };
+const noteH = n => '<div class="sn">' + n.replace(/"([^"]+)"/g, '\u201c$1\u201d').replace(' x ', ' \u00d7 ').split(/\s+(?=Note:)/).map(x => '<p>' + esc(x).replace(/^\*\)/, '<b>*)</b>') + '</p>').join('') + '</div>';
 function scoreH(f) {
-  const rows = f.score.items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.l)}</td><td><select data-sc="${it.k}"><option value=""></option>${it.o.map((o, j) => `<option value="${j}"${S.v[it.k] === o[0] ? ' selected' : ''}>${esc(o[0])}${o[1] == null ? '' : ' (' + o[1] + ')'}</option>`).join('')}</select></td><td>${it.w}</td><td data-nilai="${it.k}"></td></tr>`).join('');
-  return `<h2>Penilaian</h2><div class="tw"><table class="sc"><thead><tr><th>No</th><th>Item Penilaian</th><th>Klasifikasi (Point)</th><th>Bobot</th><th>Nilai</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">Total Nilai${f.score.note ? '<br><small>' + esc(f.score.note) + '</small>' : ''}</td><td>1</td><td id="skor"></td></tr></tfoot></table></div>`;
+  const rows = f.score.items.map((it, i) => `<tr><td>${i + 1}</td><td>${lbl(it.l)}</td><td><select data-sc="${it.k}"><option value=""></option>${it.o.map((o, j) => `<option value="${j}"${S.v[it.k] === o[0] ? ' selected' : ''}>${esc(o[0])}${o[1] == null ? '' : ' (' + o[1] + ')'}</option>`).join('')}</select></td><td>${fmt(it.w)}</td><td data-nilai="${it.k}"></td></tr>`).join('');
+  return `<h2>Penilaian</h2><div class="tw"><table class="sc"><thead><tr><th>No</th><th>Item Penilaian</th><th>Klasifikasi (Point)</th><th>Bobot</th><th>Nilai</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">Total Nilai</td><td>1</td><td id="skor"></td></tr></tfoot></table></div>${f.score.note ? noteH(f.score.note) : ''}`;
 }
 function formView(f) {
   const tk = [];   // urutan isi form: field, tabel, jadwal, penilaian; tabel ber-"at" disisipkan tepat setelah field yang disebut
@@ -388,7 +422,7 @@ function fitPrint() {
   fitPage(pw, ph);
 }
 /* ---- A4 maksimal: isi lembar dipaskan ke area cetak (kertas A4 - margin) ---- */
-const PGM = 8, MM = 96 / 25.4, ZMAX = 1.4, ZMIN = .9;   // margin kertas (mm, samakan dengan @page), px per mm, batas perbesar / perkecil
+const PGM = 8, MM = 96 / 25.4, ZMAX = 1.22, ZMIN = .9;   // margin kertas (mm, samakan dengan @page), px per mm, batas perbesar / perkecil
 function fitPage(pw, ph) {
   const doc = $('.doc'); if (!doc) return;
   const tabs = $$('.doc .tw table').map(t => { t.style.zoom = ''; t.style.width = '1px'; return [t, t.offsetWidth]; });   // lebar minimum tiap tabel (semua teks dibungkus)
@@ -403,6 +437,8 @@ function fitPage(pw, ph) {
   if (h1 <= T) z = hgt(ZMAX) <= T ? ZMAX : best(1, ZMAX, T);          // muat 1 halaman -> perbesar sampai memenuhi halaman
   else if (h1 <= ph * 1.1 && hgt(ZMIN) <= T) z = best(ZMIN, 1, T);   // lebih sedikit dari 1/10 halaman -> kecilkan agar tidak ada halaman sisa
   let h = hgt(z); const one = h <= ph, sg = $('.sg');
+  const ta = $$('.doc .full.ta .pv').pop();                          // kolom catatan menyerap sisa ruang, tanda tangan tetap rapat di bawahnya
+  if (one && ta && T - h > 6) { const m0 = ta.style.minHeight; ta.style.minHeight = (parseFloat(getComputedStyle(ta).height) + (T - h) / z) + 'px'; if ((h = hgt(z)) > ph * .99) { ta.style.minHeight = m0; h = hgt(z); } }
   if (one && sg && T - h > 6) {                                       // sisa ruang: tanda tangan turun ke dasar halaman
     sg.style.marginTop = (parseFloat(getComputedStyle(sg).marginTop) + (T - h) / z) + 'px';
     if ((h = hgt(z)) > ph * .99) sg.style.marginTop = '';
