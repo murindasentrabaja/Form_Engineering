@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Formulir Engineering — PT Murinda Sentra Baja</title>
 <style id="pgs">@page{size:A4 portrait;margin:8mm}</style>
 <style>
@@ -300,6 +300,15 @@ body.pr .tw tbody tr.sub td{background:#eff3fc;color:#14338f;font-weight:700}
 body.pr .tw tfoot td{background:#e9effc;color:#14338f;font-weight:700;border-top:1.2px solid #14338f}
 body.pr .sg>div{border:.6px solid #cfd8ea;border-radius:6px}
 body.pr .sg small{background:#eef2fb;border-bottom:.6px solid #cfd8ea;color:#14338f}
+/* -- cetak / pratinjau: font Inter, bobot lebih ringan -- */
+body.pr{font-family:Inter,var(--f)}
+body.pr .fg>div:not(.ta) .pv{font-weight:500;color:#1e293b}
+body.pr .fg>div.em .pv{font-weight:600}
+body.pr label{font-weight:400;color:#6b7690}
+body.pr .kop h1{font-family:Inter,var(--f);font-weight:600}
+body.pr h2,body.pr .fg h2{font-family:Inter,var(--f);font-weight:600}
+body.pr .tw th,body.pr .tw .sc th,body.pr .tw tfoot td,body.pr .tw tbody tr.sec td,body.pr .tw tbody tr.sub td{font-weight:600}
+body.pr .sg .nm{font-weight:600}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
 <div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari formulir  ( / )"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
