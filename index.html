@@ -220,25 +220,34 @@ body.pr{font-family:var(--f);font-size:10px;line-height:1.45;color:#1b2336;-webk
 #nav{scrollbar-color:#c5cfe4 transparent}.ng{margin:16px 8px 4px;font-size:12.5px;font-weight:700;color:#475569}
 .ni{color:#1e293b}.ni b{color:var(--gc,var(--blue));font-weight:700}.ni:hover{background:#f1f5fb;color:var(--ink)}
 .ni.on{background:var(--gb,#e8efff);color:var(--navy);font-weight:600}.ni.on:before{background:var(--gc,var(--blue))}.sf{color:#64748b}
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:28px;align-items:end;padding:32px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(rgba(31,79,216,.06) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(31,79,216,.06) 1px,transparent 1px) 0 0/26px 26px,#fff}
-.hero h1{margin:0;font:800 40px/1.05 var(--d);letter-spacing:-.035em;color:var(--navy)}.hero p{margin:12px 0 18px;max-width:46ch;color:#475569}
-.hq{width:min(380px,100%);padding:11px 14px 11px 40px;border:1px solid #cfd8ea;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center}.hq:focus{border-color:var(--blue)}
-.tb{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--navy);background:#fff}.tb>div{padding:10px 14px;min-width:0}.tb>div.w{grid-column:1/-1}
-.tb>div:nth-child(n+2){border-top:1px solid #b8c4dc}.tb>div:nth-child(3){border-left:1px solid #b8c4dc}
-.tb small{display:block;font-size:12px;color:var(--mute)}.tb b{display:block;font:700 17px/1.3 var(--d);color:var(--navy);font-variant-numeric:tabular-nums}
-.reg{display:grid;gap:16px;margin-top:22px}.hg{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px}
-.gh{display:flex;align-items:baseline;gap:10px;padding:13px 20px;border-left:4px solid var(--gc);background:#fafbfe}.gh b{font:700 16px var(--d);letter-spacing:-.01em}.gh small{color:var(--mute);font-size:12.5px}
-.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid #eef1f7}.fr:nth-child(odd){border-right:1px solid #eef1f7}
-.fm{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;min-width:0;padding:13px 8px 13px 20px;text-decoration:none}
-.fm b{font:700 13px var(--f);color:var(--gc)}.fm .t{font-weight:600;line-height:1.35}.fm .c{font-size:12.5px;color:var(--mute);white-space:nowrap}.fm:hover{background:var(--gb)}
-.fn{margin-right:14px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--gc);font-size:12.5px;font-weight:700;text-decoration:none}.fn:hover{border-color:var(--gc);background:var(--gc);color:#fff}
+body.home{background:#e6ecf6}
+.home .wrap{max-width:1560px;min-height:100vh;padding:28px 36px 90px;background:#fff;border-left:1px solid #c5d1e8;border-right:1px solid #c5d1e8}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,1fr);gap:36px;align-items:center;padding:44px 48px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#0b1f4d 0%,#16399e 55%,#1f4fd8 100%)}
+.hero>div{position:relative}.trs{position:absolute;right:0;bottom:0;width:66%;height:auto;pointer-events:none}
+.hero h1{margin:0;font:800 46px/1.04 var(--d);letter-spacing:-.04em;color:#fff}.hero p{margin:14px 0 22px;max-width:48ch;color:#c9d6f6;font-size:15px}
+.hq{width:min(440px,100%);padding:13px 16px 13px 44px;border:0;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center;box-shadow:0 12px 28px -14px rgba(0,0,0,.5)}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tb>div{padding:18px 20px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(255,255,255,.1)}
+.tb b{display:block;font:800 32px/1.1 var(--d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tb small{display:block;margin-top:4px;font-size:13px;color:#c9d6f6}
+.rc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 0}.rc>span{margin-right:4px;font-weight:700;color:var(--navy)}
+.rc a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 7px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;font-weight:600;text-decoration:none}.rc a:hover{border-color:var(--gc)}
+.rc a b{padding:2px 9px;border-radius:99px;background:var(--gb);color:var(--gc);font-size:12px}
+.reg{margin-top:24px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.col{display:grid;gap:22px}
+.hg{overflow:hidden;border:1px solid color-mix(in srgb,var(--gc),#fff 75%);border-radius:18px;background:var(--gb)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;color:#fff;background:var(--gc);background:linear-gradient(115deg,var(--gc),color-mix(in srgb,var(--gc),#fff 28%))}
+.gh b{display:block;font:800 20px/1.2 var(--d);letter-spacing:-.02em}.gh small{display:block;margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.85)}.gn{text-align:right;white-space:nowrap}.gn b{font-size:32px;font-variant-numeric:tabular-nums}.gn small{margin:0}
+.hl{display:grid;gap:8px;padding:12px}.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-radius:12px;background:#fff}.fr:hover{box-shadow:0 10px 22px -16px var(--gc)}
+.fm{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:13px 8px 13px 16px;text-decoration:none}
+.fm b{justify-self:start;padding:3px 10px;border-radius:7px;background:var(--gb);color:var(--gc);font:800 12.5px var(--f)}.fm .t{font-weight:600;line-height:1.3}.fm .t small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--mute)}
+.fn{margin-right:12px;padding:7px 18px;border-radius:9px;background:var(--gc);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}.fn:hover{filter:brightness(1.12)}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:900px){.home .wrap{padding:16px 14px 80px;border:0}.hero{padding:26px 20px}.hero h1{font-size:32px}.tb b{font-size:26px}.gh{padding:16px 18px}}
 table.fas{width:100%;min-width:520px;table-layout:fixed}.fas th:nth-child(1){width:52px}.fas th:nth-child(3){width:150px}.fas th:nth-child(4){width:140px}.fas th:last-child{width:48px}
 .fas th.n{text-align:center}.fas td{padding:4px 6px}.fas td input{width:100%;min-width:0}.fas td:nth-child(n+3):not(:last-child) input{text-align:center}
 .fas td:nth-child(n+3):not(:last-child){border-left:1px solid #eef1f7}.fas tbody tr:nth-child(even) td{background:#fafbfe}
 .pr .fas th:nth-child(1){width:6%}.pr .fas th:nth-child(3),.pr .fas th:nth-child(4){width:17%}.pr .fas th.n,.pr .fas td .pv.n{text-align:center}.pr .fas td:nth-child(3) .pv:empty:before{content:"–";color:#98a2b3}
 body.nv .side{box-shadow:0 0 40px rgba(11,31,77,.25)}
 @media(max-width:900px){.mbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.mbar button{background:#eef2fb;color:var(--navy)}
-.hero{grid-template-columns:1fr;padding:22px 18px}.hero h1{font-size:30px}.hl{grid-template-columns:1fr}.fr:nth-child(odd){border-right:0}.fm{grid-template-columns:64px minmax(0,1fr)}.fm .c{display:none}}
+}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
 <div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari formulir  ( / )"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
@@ -414,8 +423,13 @@ function formView(f) {
   <div class="pvbar no-print"><button class="bk" id="pvx">Kembali mengedit</button><button class="btn pri" onclick="print()">Cetak / PDF</button></div>`;
   recalc(); paintCalc(); paintScore(); if (PARTY.includes(f.id)) warmParty();
 }
-const homeH = q => { q = q.toLowerCase(); return SC.groups.map((g, gi) => { const L = SC.forms.filter(f => f.group === g && (f.title + f.code).toLowerCase().includes(q)); return L.length ? `<section class="hg" data-g="${gi}"><div class="gh"><b>${esc(g)}</b><small>${L.length} formulir</small></div><div class="hl">${L.map(f => `<div class="fr"><a class="fm" href="#/f/${f.id}"><b>${f.id}</b><span class="t">${esc(f.title)}</span><span class="c">${DS[f.id] != null ? DS[f.id] + ' dokumen' : ''}</span></a><a class="fn" href="#/f/${f.id}/new" title="Buat dokumen baru">Baru</a></div>`).join('')}</div></section>` : ''; }).join('') || '<div class="empty"><b>Formulir tidak ditemukan</b></div>'; };
-const tbH = () => { const n = Object.keys(DS).length ? Object.values(DS).reduce((a, b) => a + num0(b), 0) : null; return `<div class="w"><small>Perusahaan</small><b>PT Murinda Sentra Baja</b></div><div><small>Jumlah formulir</small><b>${SC.forms.length}</b></div><div><small>Dokumen tersimpan</small><b>${n == null ? '–' : fmt(n)}</b></div>`; };
+const GD = { 'Subkontraktor & Pengadaan': 'Komparasi harga, SPK, sertifikat, dan data calon subkontraktor', 'Material & Proyek': 'MTO, budget, panduan proyek, status material, dan jadwal', 'Penilaian': 'Seleksi dan evaluasi subkontraktor, supplier, serta sewa alat', 'Umum': 'Permintaan informasi ke klien' };
+const homeH = q => { q = q.toLowerCase(); const ld = Object.keys(DS).length > 0, G = SC.groups.map((g, gi) => ({ g, gi, L: SC.forms.filter(f => f.group === g && (f.title + f.code).toLowerCase().includes(q)) })).filter(x => x.L.length);
+  if (!G.length) return '<div class="empty"><b>Formulir tidak ditemukan</b></div>';
+  const card = x => `<section class="hg" data-g="${x.gi}"><div class="gh"><div><b>${esc(x.g)}</b><small>${esc(GD[x.g] || '')}</small></div><div class="gn"><b>${ld ? x.L.reduce((a, f) => a + num0(DS[f.id]), 0) : '–'}</b><small>dokumen</small></div></div><div class="hl">${x.L.map(f => `<div class="fr"><a class="fm" href="#/f/${f.id}"><b>${f.id}</b><span class="t">${esc(f.title)}<small>${DS[f.id] != null ? DS[f.id] + ' dokumen' : esc(f.code)}</small></span></a><a class="fn" href="#/f/${f.id}/new" title="Buat dokumen baru">Baru</a></div>`).join('')}</div></section>`;
+  return `<div class="cols">${[0, 1].map(c => `<div class="col">${G.filter(x => x.gi % 2 === c).map(card).join('')}</div>`).join('')}</div>`; };
+const tbH = () => { const k = Object.keys(DS).length > 0, v = Object.values(DS), c = (n, l) => `<div><b>${n}</b><small>${l}</small></div>`; return c(SC.forms.length, 'Formulir') + c(k ? fmt(v.reduce((a, b) => a + num0(b), 0)) : '–', 'Dokumen tersimpan') + c(SC.groups.length, 'Kelompok formulir') + c(k ? v.filter(x => num0(x) > 0).length : '–', 'Formulir sudah terisi'); };
+const recH = () => { const r = (lsGet('msb_recent') || []).map(fmOf).filter(Boolean); return r.length ? `<div class="rc"><span>Terakhir dibuka</span>${r.map(f => `<a href="#/f/${f.id}" data-g="${SC.groups.indexOf(f.group)}"><b>${f.id}</b>${esc(f.title)}</a>`).join('')}</div>` : ''; };
 window.homeQ = v => { $('#q').value = v; navH(v); const g = $('#gs'); if (g) g.innerHTML = homeH(v); };
 function navH(q, cur) {
   q = (q || '').toLowerCase();
@@ -461,10 +475,10 @@ function openDoc(f, d) { S = newDoc(f, ''); S.id = d.id; Object.assign(S.v, d.v)
 
 async function route() {
   document.body.classList.remove('nv'); if (document.body.classList.contains('pv')) pvOff(); navH(($('#q') || {}).value, location.hash.split('/')[2]);
-  const my = ++RT, p = location.hash.replace(/^#\/?/, '').split('/'); S = null;
+  const my = ++RT, p = location.hash.replace(/^#\/?/, '').split('/'); S = null; document.body.classList.toggle('home', p[0] !== 'f'); if (p[0] === 'f' && p[1]) lsSet('msb_recent', [p[1]].concat((lsGet('msb_recent') || []).filter(x => x !== p[1])).slice(0, 5));
   try {
     if (p[0] !== 'f') {
-      $('#app').innerHTML = `<section class="hero"><div><h1>Formulir Engineering</h1><p>Pilih formulir untuk membuka daftar dokumennya, atau tekan Baru untuk langsung membuat dokumen.</p><input id="hq" class="hq" type="search" placeholder="Cari formulir" oninput="homeQ(this.value)"></div><div class="tb" id="tb">${tbH()}</div></section><div class="reg" id="gs">${homeH('')}</div>`;
+      $('#app').innerHTML = `<section class="hero"><svg class="trs" viewBox="0 0 700 180" preserveAspectRatio="xMaxYMax meet" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2" aria-hidden="true"><path d="M0 170 L25 30 L50 170 L75 30 L100 170 L125 30 L150 170 L175 30 L200 170 L225 30 L250 170 L275 30 L300 170 L325 30 L350 170 L375 30 L400 170 L425 30 L450 170 L475 30 L500 170 L525 30 L550 170 L575 30 L600 170 L625 30 L650 170 L675 30 L700 170 M25 30 H675 M0 170 H700"/><circle cx="25" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="75" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="125" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="175" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="225" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="275" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="325" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="375" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="425" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="475" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="525" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="575" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="625" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/><circle cx="675" cy="30" r="4" fill="rgba(255,255,255,.28)" stroke="none"/></svg><div><h1>Formulir Engineering</h1><p>Seluruh dokumen engineering PT Murinda Sentra Baja dalam satu tempat. Pilih formulir untuk membuka daftarnya, atau tekan Baru untuk langsung membuat dokumen.</p><input id="hq" class="hq" type="search" placeholder="Cari formulir" oninput="homeQ(this.value)"></div><div class="tb" id="tb">${tbH()}</div></section>${recH()}<div class="reg" id="gs">${homeH('')}</div>`;
       api('dash').then(d => { DS = d || {}; if (my === RT && $('#gs')) { $('#gs').innerHTML = homeH($('#q').value); const tb = $('#tb'); if (tb) tb.innerHTML = tbH(); } }).catch(() => {});
       return;
     }
