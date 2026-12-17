@@ -332,6 +332,17 @@ body.pr .full.ta label{font-size:9.5px;font-weight:600;color:#14338f}
 body.pr .sg{gap:14px;margin-top:20px}
 body.pr .sg>div{flex:0 1 270px;width:270px;min-height:150px}
 body.pr .sg .nm{margin:auto 16px 0}
+
+/* ---- kotak isian bebas: pilih dari daftar atau ketik sendiri ---- */
+input[data-cbx]{padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:12px!important}
+#cbp{position:fixed;z-index:70;display:none;max-height:248px;overflow:auto;padding:5px;background:#fff;border:1px solid #cdd7eb;border-radius:12px;box-shadow:0 18px 40px -14px rgba(11,31,77,.45);font:500 13px/1.35 var(--f);overscroll-behavior:contain}
+#cbp.on{display:block}
+#cbp div{padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+#cbp div.hv{background:var(--tint);color:var(--blue)}
+#cbp div.cur{font-weight:700}#cbp div.cur:after{content:" ✓";color:var(--blue)}
+#cbp div.nm{cursor:default;color:var(--mute);font-weight:500}
+#cbp div.nm b{color:var(--ink)}
+@media print{#cbp{display:none!important}}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
 <div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari formulir  ( / )"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
@@ -457,13 +468,13 @@ function paintCalc() {
 /* ---- render ---- */
 const inp = (x, val, attrs, ro) => {
   const a = attrs + (ro ? ' readonly data-calc="1"' : ''), v = ro ? '' : esc(val);
-  if (x.t === 'sel') return `<select ${a}><option></option>${x.opts.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  if (x.t === 'sel') return `<input type="text" value="${v}" ${a} data-cbx data-opts="${esc(JSON.stringify(x.opts))}" autocomplete="off" placeholder="Pilih / ketik sendiri">`;
   if (x.t === 'area') return `<textarea rows="${x.rows || 3}" ${a}>${v}</textarea>`;
   return `<input type="${x.t === 'date' ? 'date' : x.t === 'num' && !ro ? 'number" step="any' : 'text'}" value="${v}" ${a}>`;
 };
 const fieldH = x => {
   const cl = [x.full ? 'full' : '', x.t === 'area' ? 'ta' : '', x.t === 'num' ? 'nu' : '', x.em ? 'em' : '', x.sp == 3 ? 's3' : x.sp == 4 ? 's4' : ''].filter(Boolean).join(' '), ro = !!x.calc || x.ro;
-  return (x.h ? `<h2 class="full">${esc(x.h)}</h2>` : '') + (x.g ? `<div class="full gl">${esc(x.g)}</div>` : '') + `<div class="${cl}"><label>${lab(x.l)}</label>${inp(x, S.v[x.k], `data-k="${x.k}"${S.f.z && x.t === 'num' && !ro ? ' placeholder="0"' : ''}${SGK[x.k] && PARTY.includes(S.f.id) ? ` list="dl_${SGK[x.k]}" autocomplete="off"` : ''}`, ro)}</div>`;
+  return (x.h ? `<h2 class="full">${esc(x.h)}</h2>` : '') + (x.g ? `<div class="full gl">${esc(x.g)}</div>` : '') + `<div class="${cl}"><label>${lab(x.l)}</label>${inp(x, S.v[x.k], `data-k="${x.k}"${S.f.z && x.t === 'num' && !ro ? ' placeholder="0"' : ''}${SGK[x.k] && PARTY.includes(S.f.id) ? ` data-cbx data-cb="dl_${SGK[x.k]}" autocomplete="off" placeholder="Pilih / ketik sendiri"` : ''}`, ro)}</div>`;
 };
 const nc = c => (c.t === 'num' || c.sum || c.calc) ? ' class="n"' : '';
 function tableH(T) {
@@ -471,7 +482,7 @@ function tableH(T) {
   const body = R.map((r, i) => {
     let g = '', sub = ''; if (T.groupBy && r[T.groupBy] !== last) { last = r[T.groupBy]; g = `<tr class="sec"><td colspan="${cols.length + nn + 1}">${esc(last)}</td></tr>`; }
     if (ss && (i === R.length - 1 || R[i + 1][T.groupBy] !== r[T.groupBy])) sub = `<tr class="sub">${nn ? '<td></td>' : ''}${cols.map(c => c.k === T.secSum ? `<td class="r"><span data-t="${T.k}" data-secsum="${esc(r[T.groupBy])}"></span></td>` : `<td>${c.k === (T.secLab || 'desc') ? 'TOTAL' : ''}</td>`).join('')}<td class="no-print"></td></tr>`;
-    return g + `<tr>${nn ? `<td>${i + 1}</td>` : ''}${cols.map(c => `<td style="min-width:${c.w || 90}px">${inp(c, r[c.k], `data-t="${T.k}" data-r="${i}" data-c="${c.k}"${c.dl ? ` list="dl_${c.dl}" autocomplete="off"` : ''}${c.ph ? ` placeholder="${c.ph}"` : ''}`, !!c.calc)}</td>`).join('')}<td class="no-print"><button class="btn sm dng" data-del="${T.k}:${i}">✕</button></td></tr>` + sub;
+    return g + `<tr>${nn ? `<td>${i + 1}</td>` : ''}${cols.map(c => `<td style="min-width:${c.w || 90}px">${inp(c, r[c.k], `data-t="${T.k}" data-r="${i}" data-c="${c.k}"${c.dl ? ` data-cbx data-cb="dl_${c.dl}" autocomplete="off"` : ''}${c.ph ? ` placeholder="${c.ph}"` : ''}`, !!c.calc)}</td>`).join('')}<td class="no-print"><button class="btn sm dng" data-del="${T.k}:${i}">✕</button></td></tr>` + sub;
   }).join('');
   const foot = cols.some(c => c.sum) ? `<tfoot><tr>${nn ? '<td>Total</td>' : ''}${cols.map(c => `<td${nc(c)}>${c.sum ? `<span data-t="${T.k}" data-sum="${c.k}"></span>` : ''}</td>`).join('')}<td class="no-print"></td></tr></tfoot>` : '';
   return `<h2>${esc(T.l)}</h2><div class="tw"><table class="${[nn ? '' : 'nonum', T.cls || ''].filter(Boolean).join(' ')}"><thead><tr>${nn ? '<th>No</th>' : ''}${cols.map(c => `<th${nc(c)}>${esc(c.l)}</th>`).join('')}<th class="no-print"></th></tr></thead><tbody>${body}</tbody>${foot}</table></div>
@@ -685,5 +696,52 @@ document.addEventListener('change', async ev => {
     cur.dirty = 1; paintBar();
   }
 });
+
+/* ---- kotak isian bebas: pilih dari daftar ATAU ketik sendiri (untuk dropdown & saran isian) ---- */
+(() => {
+  const pop = document.createElement('div'); pop.id = 'cbp'; pop.setAttribute('role', 'listbox'); document.body.appendChild(pop);
+  let cur = null, items = [], hi = -1, mute = 0;
+  const optsOf = el => {
+    if (el.dataset.opts) { try { return JSON.parse(el.dataset.opts).map(String); } catch (x) { return []; } }
+    const d = el.dataset.cb && document.getElementById(el.dataset.cb); return d ? [...d.options].map(o => o.value) : [];
+  };
+  const place = () => {
+    if (!cur) return; const r = cur.getBoundingClientRect(), vh = innerHeight, below = vh - r.bottom, up = below < 200 && r.top > below;
+    pop.style.minWidth = Math.max(r.width, 180) + 'px'; pop.style.left = Math.max(6, Math.min(r.left, innerWidth - pop.offsetWidth - 6)) + 'px';
+    pop.style.maxHeight = Math.max(120, Math.min(248, (up ? r.top : below) - 12)) + 'px';
+    pop.style.top = up ? Math.max(6, r.top - pop.offsetHeight - 4) + 'px' : (r.bottom + 4) + 'px';
+  };
+  const shut = () => { pop.classList.remove('on'); cur = null; items = []; hi = -1; };
+  const mark = n => { hi = n; [...pop.children].forEach((c, i) => c.classList.toggle('hv', i === hi && !c.classList.contains('nm'))); const c = pop.children[hi]; if (c) c.scrollIntoView({ block: 'nearest' }); };
+  function show(el, filter) {
+    cur = el; const q = (filter ? el.value : '').trim().toLowerCase(), all = optsOf(el), v = el.value.trim().toLowerCase();
+    items = all.filter(o => !q || o.toLowerCase().includes(q)); hi = -1; pop.innerHTML = '';
+    items.forEach((o, i) => { const d = document.createElement('div'); d.textContent = o; d.dataset.i = i; d.setAttribute('role', 'option'); if (o.toLowerCase() === v) d.className = 'cur'; pop.appendChild(d); });
+    if (el.value.trim() && !all.some(o => o.toLowerCase() === v)) {    // nilai belum ada di daftar -> tetap boleh dipakai apa adanya
+      const n = document.createElement('div'); n.className = 'nm'; n.innerHTML = (items.length ? 'Tidak ada yang cocok? ' : 'Tidak ada di daftar. ') + 'Nilai <b></b> akan dipakai apa adanya.'; n.querySelector('b').textContent = el.value.trim(); pop.appendChild(n);
+    }
+    if (!pop.children.length) { shut(); return; }
+    pop.classList.add('on'); place();
+  }
+  const pick = o => {
+    if (!cur) return; const el = cur; el.value = o; shut();
+    mute = 1; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); mute = 0;
+  };
+  const isCb = t => t && t.matches && t.matches('input[data-cbx]:not([readonly])');
+  document.addEventListener('focusin', ev => { if (isCb(ev.target)) show(ev.target, false); });
+  document.addEventListener('click', ev => { if (isCb(ev.target) && cur !== ev.target) show(ev.target, false); });
+  document.addEventListener('input', ev => { if (isCb(ev.target) && !mute) show(ev.target, true); });
+  document.addEventListener('focusout', ev => { if (isCb(ev.target)) setTimeout(() => { if (cur === ev.target && document.activeElement !== ev.target) shut(); }, 0); });
+  pop.addEventListener('mousedown', ev => { ev.preventDefault(); const d = ev.target.closest('div[data-i]'); if (d) pick(items[+d.dataset.i]); });
+  document.addEventListener('keydown', ev => {
+    if (!cur || ev.target !== cur) { if (isCb(ev.target) && ev.key === 'ArrowDown') { ev.preventDefault(); show(ev.target, false); } return; }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (!items.length) return; mark(ev.key === 'ArrowDown' ? (hi + 1) % items.length : (hi - 1 + items.length) % items.length); }
+    else if (ev.key === 'Enter') { if (hi >= 0 && items[hi] != null) { ev.preventDefault(); pick(items[hi]); } else shut(); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); shut(); }
+    else if (ev.key === 'Tab') shut();
+  });
+  addEventListener('scroll', ev => { if (cur && !pop.contains(ev.target)) place(); }, true); addEventListener('resize', place);
+  addEventListener('hashchange', shut); addEventListener('beforeprint', shut);
+})();
 addEventListener('hashchange', route); route();
 </script></body></html>
