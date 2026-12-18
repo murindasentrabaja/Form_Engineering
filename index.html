@@ -378,7 +378,7 @@ input[type=checkbox]{flex:none;width:17px;height:17px;margin:0;padding:0;border:
 .bdoc+.bdoc{margin-top:22px}body.pv.bp .bdoc.one .doc{min-height:calc(1123px/var(--zd,1))}body.pv.bp.ls .bdoc.one .doc{min-height:calc(794px/var(--zd,1))}
 @media print{#pp,#bpbar{display:none!important}body.bp,body.pv.bp{background:#fff!important}body.bp #bp{padding:0;overflow:visible}.bdoc{margin:0!important;break-after:page}.bdoc:last-child{break-after:auto}}
 .schbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px}.schbar small{margin-left:auto;color:var(--mute)}.schn{margin:4px 0 10px;color:var(--mute);font-size:12.5px}.schn b{color:var(--ink)}
-.sch th,.sch td{white-space:nowrap}.sch td.n{text-align:right}.sch td.c{text-align:center}.sch tfoot{display:table-row-group}
+.sch th,.sch td{white-space:nowrap}.sch td.n{text-align:right}.sch td.c{text-align:center}.sch tfoot{display:table-row-group}.sch td.ov,.schn .ov{color:var(--red);font-weight:600}.sch td.ok{color:#11784a;font-weight:600}.sch tr.mh td{background:#e9effc;color:var(--navy);font-weight:700;text-align:left;border-top:2px solid var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}body.pr .sch tr.mh td{background:#e9effc;color:#14338f;text-align:left}.sch tr{break-inside:avoid}.sch tr.mh{break-after:avoid}.sch thead{display:table-header-group}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
 <div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari form / nomor dokumen"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
@@ -924,7 +924,7 @@ async function batchPrint(fid, ids) {
 const MONF = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'], MONS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const MEN = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, mei: 5, jun: 6, jul: 7, aug: 8, agu: 8, sep: 9, oct: 10, okt: 10, nov: 11, dec: 12, des: 12 };
 const BASIS = { 'Target Delivery (Schedule)': 'td', 'Tanggal Kirim Diminta': 'tk', 'Delivery': 'dl', 'Assembly (mulai produksi)': 'as' };
-const SCOLS = [['Customer', 'cu', 's'], ['Unit', 'un'], ['Part Number', 'pn'], ['Kode Serial', 'ks'], ['No. Order', 'no'], ['Berat (kg)', 'w', 'n'], ['Target Delivery', 'td', 'd'], ['Kirim Diminta', 'tk', 'd'], ['Assembly', 'as', 'd'], ['Welding', 'we', 'd'], ['Leaktest', 'lt', 'd'], ['Filling', 'fc', 'd'], ['Covering', 'co', 'd'], ['Alignment', 'al', 'd'], ['Painting', 'pa', 'd'], ['Delivery', 'dl', 'd'], ['Status', 'st', 'c']];
+const SCOLS = [['Customer', 'cu', 's'], ['Unit', 'un'], ['Part Number', 'pn'], ['Kode Serial', 'ks'], ['No. Order', 'no'], ['Berat (kg)', 'w', 'n'], ['Target Delivery', 'td', 'd'], ['Kirim Diminta', 'tk', 'd'], ['Mulai (Assembly)', 'as', 'd'], ['Welding', 'we', 'd'], ['Leaktest', 'lt', 'd'], ['Filling', 'fc', 'd'], ['Covering', 'co', 'd'], ['Alignment', 'al', 'd'], ['Selesai (Painting)', 'pa', 'd'], ['Durasi (hari)', 'dur', 'u'], ['Vs Standar', 'sel', 'v'], ['Delivery', 'dl', 'd'], ['Status', 'st', 'c']];
 let SCHD = null, SCHE = '', SCHL = 0, SCHT = '';
 const mfm = v => /^\d{4}-\d\d$/.test(v) ? MONF[+v.slice(5) - 1] + ' ' + v.slice(0, 4) : v;
 const dp = v => {                                                    // tanggal ISO, atau teks "19-Dec-25" dari sheet -> YYYY-MM-DD ('' bila bukan tanggal)
@@ -935,7 +935,27 @@ const dp = v => {                                                    // tanggal 
 };
 const fdt = d => d ? d.slice(8) + '-' + MONS[+d.slice(5, 7) - 1] + '-' + d.slice(2, 4) : '';
 const csn = s => /sumitomo/i.test(s) ? 'Sumitomo' : /komatsu/i.test(s) ? 'Komatsu' : s || '';
-const cv = (r, c) => c[2] === 'd' ? fdt(r[c[1]]) : c[2] === 's' ? csn(r.cu) : c[2] === 'n' ? fmt(r.w) : r[c[1]] || '';
+const cv = (r, c) => c[2] === 'd' ? fdt(r[c[1]]) : c[2] === 's' ? csn(r.cu) : c[2] === 'n' ? fmt(r.w) : c[2] === 'u' ? String(sdur(r)) : c[2] === 'v' ? ssel(r) : r[c[1]] || '';
+const SSTD = { min: 4, max: 5 };                                     // standar durasi proses per unit (hari), Assembly s.d. Painting
+const dayn = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5;
+const sdur = r => r.as && r.pa && r.pa >= r.as ? Math.round(dayn(r.pa) - dayn(r.as)) + 1 : '';   // durasi hari kalender, inklusif
+const ssel = r => { const d = sdur(r); return d === '' ? '' : d > SSTD.max ? '+' + (d - SSTD.max) + ' hr' : 'Sesuai'; };
+const stcl = (c, r) => c[2] === 'n' ? ' class="n"' : c[2] === 'v' ? ' class="c' + (sdur(r) === '' ? '' : sdur(r) > SSTD.max ? ' ov' : ' ok') + '"' : c[2] === 'd' || c[2] === 'c' || c[2] === 'u' ? ' class="c"' : '';
+const dstat = R => { const a = R.map(r => sdur(r)).filter(x => x !== ''); return { n: a.length, ok: a.filter(x => x <= SSTD.max).length, av: a.length ? a.reduce((t, x) => t + x, 0) / a.length : 0 }; };
+const sr1 = x => fmt(Math.round(x * 10) / 10);
+const sav = o => o.dn ? sr1(o.d / o.dn) : '–';
+const durInfo = R => { const t = dstat(R); return t.n ? ' · rata-rata durasi Assembly–Painting <b>' + sr1(t.av) + '</b> hari (standar ' + SSTD.min + '–' + SSTD.max + ' hari) · <b>' + fmt(t.ok) + '</b> dari <b>' + fmt(t.n) + '</b> unit sesuai standar' : ''; };
+const SBL = { td: 'Target Delivery', tk: 'Kirim Diminta', dl: 'Delivery', as: 'Assembly' };
+function schedGroups(R, k) {                                         // kelompok per bulan; R sudah urut menurut tanggal dasar
+  const G = [], dk = k === 'as' ? 'td' : k;                          // dasar Assembly: tanggal kirim yang ditampilkan = Target Delivery
+  R.forEach(r => { const m = (r[k] || '').slice(0, 7); let g = G[G.length - 1]; if (!g || g.m !== m) G.push(g = { m, dk, rows: [], w: 0, a: '', b: '' }); g.rows.push(r); g.w += r.w; const d = r[dk]; if (d) { if (!g.a || d < g.a) g.a = d; if (!g.b || d > g.b) g.b = d; } });
+  return G;
+}
+const sband = g => mfm(g.m) + ' · ' + fmt(g.rows.length) + ' unit · ' + fmt(g.w) + ' kg' + (g.a ? ' · ' + SBL[g.dk] + ' ' + (g.a === g.b ? fdt(g.a) : fdt(g.a) + ' s.d. ' + fdt(g.b)) : '');
+function schedBody(R, k) {                                           // baris unit, dipisah header per bulan
+  let i = 0;
+  return schedGroups(R, k).map(g => `<tr class="mh"><td colspan="${SCOLS.length + 1}">${esc(sband(g))}</td></tr>` + g.rows.map(r => `<tr><td class="n">${++i}</td>${SCOLS.map(c => `<td${stcl(c, r)}>${esc(cv(r, c))}</td>`).join('')}</tr>`).join('')).join('');
+}
 const BK = () => BASIS[S.v.basis] || 'td', skey = () => JSON.stringify([S.v.customer, S.v.dari, S.v.sampai, S.v.basis, !!SCHD, SCHE]);
 const rngs = () => { let a = S.v.dari || '', b = S.v.sampai || ''; if (a && b && a > b) [a, b] = [b, a]; return [a, b]; };
 const rangeTxt = () => { const [a, b] = rngs(); return !a && !b ? 'Semua bulan' : a === b ? mfm(a) : (a ? mfm(a) : 'awal data') + ' s.d. ' + (b ? mfm(b) : 'akhir data'); };
@@ -945,21 +965,21 @@ function schedRows() {                                               // unit yan
     .sort((x, y) => (x[k] + x.cu + x.un + x.ks).localeCompare(y[k] + y.cu + y.un + y.ks));
 }
 function schedRecap(R, k) {
-  const M = {}, C = new Set(); R.forEach(r => { const m = r[k].slice(0, 7), c = csn(r.cu), o = M[m] = M[m] || { n: 0, w: 0, c: {} }; C.add(c); o.n++; o.w += r.w; o.c[c] = (o.c[c] || 0) + 1; });
+  const M = {}, C = new Set(); R.forEach(r => { const m = r[k].slice(0, 7), c = csn(r.cu), o = M[m] = M[m] || { n: 0, w: 0, c: {}, d: 0, dn: 0, ok: 0 }; C.add(c); o.n++; o.w += r.w; o.c[c] = (o.c[c] || 0) + 1; const du = sdur(r); if (du !== '') { o.d += du; o.dn++; if (du <= SSTD.max) o.ok++; } });
   return { M, C: [...C].sort(), ms: Object.keys(M).sort() };
 }
 function schedH() {
   S.sk = skey(); const h2 = '<h2>Data Jadwal Produksi</h2>';
-  const bar = `<div class="schbar no-print"><button class="btn sm" data-sq="bln">Bulan ini</button><button class="btn sm" data-sq="thn">Tahun ini</button><button class="btn sm" data-sq="all">Semua data</button><button class="btn sm" data-schr="1">Muat ulang data</button><small>${SCHT ? 'Data spreadsheet per ' + esc(SCHT) : ''}</small></div>`;
+  const bar = `<div class="schbar no-print"><button class="btn sm" data-sq="bln">Bulan ini</button><button class="btn sm" data-sq="thn">Tahun ini</button><button class="btn sm" data-sq="all">Semua data</button><button class="btn sm" data-schr="1">Muat ulang data</button></div>`;
   if (SCHE) return h2 + bar + `<div class="empty" style="color:#c4222b">${esc(SCHE)}</div>`;
-  if (!SCHD) return h2 + '<div class="empty">Memuat data jadwal dari spreadsheet…</div>';
+  if (!SCHD) return h2 + '<div class="empty">Memuat data jadwal…</div>';
   const R = schedRows(), k = BK(), w = R.reduce((a, r) => a + r.w, 0);
-  const info = `<div class="schn">Periode <b>${esc(rangeTxt())}</b> · <b>${fmt(R.length)}</b> unit · <b>${fmt(w)}</b> kg · bulan dihitung dari ${esc(S.v.basis || 'Target Delivery (Schedule)')}</div>`;
+  const info = `<div class="schn">Periode <b>${esc(rangeTxt())}</b> · <b>${fmt(R.length)}</b> unit · <b>${fmt(w)}</b> kg · bulan dihitung dari ${esc(S.v.basis || 'Target Delivery (Schedule)')}${durInfo(R)}</div>`;
   if (!R.length) return h2 + bar + info + '<div class="empty">Tidak ada unit pada rentang bulan ini.</div>';
   const q = schedRecap(R, k), th = a => a.map(x => `<th>${esc(x)}</th>`).join(''), bi = SCOLS.findIndex(c => c[2] === 'n');
-  const rec = `<div class="tw"><table class="sch"><thead><tr><th>Bulan</th>${th(q.C)}<th>Total unit</th><th>Total berat (kg)</th></tr></thead><tbody>${q.ms.map(m => `<tr><td>${esc(mfm(m))}</td>${q.C.map(c => `<td class="n">${q.M[m].c[c] || 0}</td>`).join('')}<td class="n">${q.M[m].n}</td><td class="n">${fmt(q.M[m].w)}</td></tr>`).join('')}</tbody></table></div>`;
-  const det = `<div class="tw"><table class="sch"><thead><tr><th>No</th>${th(SCOLS.map(c => c[0]))}</tr></thead><tbody>${R.map((r, i) => `<tr><td class="n">${i + 1}</td>${SCOLS.map(c => `<td${c[2] === 'n' ? ' class="n"' : c[2] === 'd' || c[2] === 'c' ? ' class="c"' : ''}>${esc(cv(r, c))}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td></td><td colspan="${bi}">Total ${fmt(R.length)} unit</td><td class="n">${fmt(w)}</td><td colspan="${SCOLS.length - bi - 1}"></td></tr></tfoot></table></div>`;
-  return h2 + bar + info + '<h2>Rekap per Bulan</h2>' + rec + '<h2>Rincian Unit</h2>' + det;
+  const rec = `<div class="tw"><table class="sch"><thead><tr><th>Bulan</th>${th(q.C)}<th>Total unit</th><th>Total berat (kg)</th><th>Rata-rata durasi (hari)</th><th>Sesuai standar (unit)</th></tr></thead><tbody>${q.ms.map(m => `<tr><td>${esc(mfm(m))}</td>${q.C.map(c => `<td class="n">${q.M[m].c[c] || 0}</td>`).join('')}<td class="n">${q.M[m].n}</td><td class="n">${fmt(q.M[m].w)}</td><td class="n">${sav(q.M[m])}</td><td class="n">${q.M[m].ok} / ${q.M[m].dn}</td></tr>`).join('')}</tbody></table></div>`;
+  const det = `<div class="tw"><table class="sch"><thead><tr><th>No</th>${th(SCOLS.map(c => c[0]))}</tr></thead><tbody>${schedBody(R, k)}</tbody><tfoot><tr><td></td><td colspan="${bi}">Total ${fmt(R.length)} unit</td><td class="n">${fmt(w)}</td><td colspan="${SCOLS.length - bi - 1}"></td></tr></tfoot></table></div>`;
+  return h2 + bar + info + '<h2>Rekap per Bulan</h2>' + rec + '<h2>Rincian Unit</h2>' + det + '<div class="schn">Mulai = tanggal Assembly, selesai = tanggal Painting. Durasi = selesai − mulai + 1 (hari kalender). Standar ' + SSTD.min + '–' + SSTD.max + ' hari per unit; <span class="ov">+N hr</span> = lebih lama dari standar. Unit yang belum punya tanggal Assembly atau Painting tidak dihitung durasinya.</div>';
 }
 function schedPaint(force) { const b = $('#schb'); if (!S || !S.f.sched || !b || (!force && S.sk === skey())) return; b.innerHTML = schedH(); }
 { const pc1 = paintCalc; paintCalc = function () { pc1(); schedPaint(); }; }
@@ -986,11 +1006,12 @@ async function schedPdf(btn) {
     let lg = [3, 1]; try { const im = new Image(); im.src = LOGO_SRC; await im.decode(); lg = [im.naturalWidth, im.naturalHeight]; } catch (e) {}
     const st = { fontSize: 7, cellPadding: 1.2, lineColor: [207, 216, 234], lineWidth: .15, textColor: [31, 41, 55] }, hs = { fillColor: NV, textColor: 255, halign: 'center', valign: 'middle' }, fs = { fillColor: [233, 239, 252], textColor: NV, fontStyle: 'bold' };
     d.autoTable({ startY: 30, margin: { top: 30, left: M, right: M, bottom: 12 }, tableWidth: 'wrap', theme: 'grid', styles: st, headStyles: hs, footStyles: fs, showFoot: 'lastPage',
-      head: [['Bulan', ...q.C, 'Total unit', 'Total berat (kg)']], body: q.ms.map(m => [mfm(m), ...q.C.map(c => q.M[m].c[c] || 0), q.M[m].n, fmt(q.M[m].w)]), foot: [['Total', ...q.C.map(c => R.filter(r => csn(r.cu) === c).length), R.length, fmt(w)]],
-      columnStyles: Object.fromEntries([...q.C, 'x', 'y'].map((_, i) => [i + 1, { halign: 'right' }])) });
-    const bi = SCOLS.findIndex(c => c[2] === 'n') + 1, cs = { 0: { halign: 'center' }, [bi]: { halign: 'right' } }; SCOLS.forEach((c, i) => { if (c[2] === 'd' || c[2] === 'c') cs[i + 1] = { halign: 'center' }; });
+      head: [['Bulan', ...q.C, 'Total unit', 'Total berat (kg)', 'Rata-rata durasi (hari)', 'Sesuai standar (unit)']], body: q.ms.map(m => [mfm(m), ...q.C.map(c => q.M[m].c[c] || 0), q.M[m].n, fmt(q.M[m].w), sav(q.M[m]), q.M[m].ok + ' / ' + q.M[m].dn]), foot: [['Total', ...q.C.map(c => R.filter(r => csn(r.cu) === c).length), R.length, fmt(w), dstat(R).n ? sr1(dstat(R).av) : '–', dstat(R).ok + ' / ' + dstat(R).n]],
+      columnStyles: Object.fromEntries([...q.C, 'x', 'y', 'z', 'zz'].map((_, i) => [i + 1, { halign: 'right' }])) });
+    const bi = SCOLS.findIndex(c => c[2] === 'n') + 1, cs = { 0: { halign: 'center' }, [bi]: { halign: 'right' } }; SCOLS.forEach((c, i) => { if (c[2] === 'd' || c[2] === 'c' || c[2] === 'u' || c[2] === 'v') cs[i + 1] = { halign: 'center' }; });
     d.autoTable({ startY: d.lastAutoTable.finalY + 6, margin: { top: 30, left: M, right: M, bottom: 12 }, theme: 'grid', styles: st, headStyles: hs, footStyles: fs, alternateRowStyles: { fillColor: [247, 249, 253] }, showFoot: 'lastPage', columnStyles: cs,
-      head: [['No', ...SCOLS.map(c => c[0])]], body: R.map((r, i) => [i + 1, ...SCOLS.map(c => cv(r, c))]), foot: [['', 'Total ' + fmt(R.length) + ' unit', '', '', '', '', fmt(w), ...SCOLS.slice(bi).map(() => '')]] });
+      didParseCell: h => { const c = SCOLS[h.column.index - 1]; if (h.section === 'body' && c && c[2] === 'v') { const t = String(h.cell.raw); if (t.charAt(0) === '+') h.cell.styles.textColor = [200, 30, 43]; else if (t === 'Sesuai') h.cell.styles.textColor = [17, 120, 74]; } },
+      head: [['No', ...SCOLS.map(c => c[0])]], body: (() => { let n = 0; return schedGroups(R, k).flatMap(g => [[{ content: sband(g), colSpan: SCOLS.length + 1, styles: { halign: 'left', fontStyle: 'bold', fillColor: [233, 239, 252], textColor: NV } }], ...g.rows.map(r => [++n, ...SCOLS.map(c => cv(r, c))])]); })(), foot: [['', 'Total ' + fmt(R.length) + ' unit', '', '', '', '', fmt(w), ...SCOLS.slice(bi).map(() => '')]] });
     let y = d.lastAutoTable.finalY + 8; if (y + 30 > PH - 12) { d.addPage(); y = 32; }
     f.sign.forEach((s, i) => { const x = M + i * 76, nm = String(v['ttd' + (i + 1) + '_nama'] || '').split('\n')[0], tg = v['ttd' + (i + 1) + '_tgl'];
       d.setDrawColor(207, 216, 234); d.rect(x, y, 70, 28); d.setFontSize(7); d.setFont('helvetica', 'normal'); d.setTextColor(...NV); d.text(s[0], x + 3, y + 5); d.setTextColor(31, 41, 55); d.text(nm, x + 3, y + 22); d.setTextColor(107, 118, 144); d.text(s[1] + (tg ? '   ' + dmy(tg) : ''), x + 3, y + 26); });
@@ -1001,7 +1022,7 @@ async function schedPdf(btn) {
       d.setFont('helvetica', 'normal'); d.setFontSize(7.5); d.setTextColor(107, 118, 144); d.text(f.code + '  |  Rev. ' + String(f.rev).replace(/^R\.?\s*/i, ''), PW - M, 10, { align: 'right' }); d.text(v.no_dok || '', PW - M, 14, { align: 'right' });
       d.setFontSize(8.5); d.setTextColor(31, 41, 55); d.text('Periode: ' + rangeTxt() + '     Customer: ' + cust + '     Bulan dihitung dari: ' + (v.basis || 'Target Delivery (Schedule)') + '     Jumlah: ' + fmt(R.length) + ' unit / ' + fmt(w) + ' kg', M, 24);
       d.setDrawColor(...NV); d.setLineWidth(.4); d.line(M, 27, PW - M, 27);
-      d.setFontSize(7); d.setTextColor(107, 118, 144); d.text('Dicetak ' + dmy(today()) + (SCHT ? '  |  Data spreadsheet per ' + SCHT : ''), M, PH - 5); d.text('Halaman ' + p + ' dari ' + N, PW - M, PH - 5, { align: 'right' });
+      d.setFontSize(7); d.setTextColor(107, 118, 144); d.text('Dicetak ' + dmy(today()) + '  |  Durasi = Assembly s.d. Painting (hari kalender); standar ' + SSTD.min + '-' + SSTD.max + ' hari per unit', M, PH - 5); d.text('Halaman ' + p + ' dari ' + N, PW - M, PH - 5, { align: 'right' });
     }
     const [a, b] = rngs(); d.save(['Schedule', cust === 'Semua customer' ? '' : cust, a, b && b !== a ? 'sd_' + b : ''].filter(Boolean).join('_') + '.pdf');
   } catch (e) { toast('Gagal membuat PDF: ' + e.message); } finally { btn.disabled = false; btn.textContent = t0; }
