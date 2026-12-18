@@ -355,10 +355,32 @@ input[data-cbx]{padding-right:32px;background-image:url("data:image/svg+xml,%3Cs
 .pr .mto th:nth-child(6){width:7%}.pr .mto th:nth-child(7){width:6%}.pr .mto th:nth-child(8){width:6.5%}.pr .mto th:nth-child(9){width:6.5%}.pr .mto th:nth-child(10){width:8%}
 .pr .mto tr.sec{break-after:avoid}.pr .mto tr.sub{break-before:avoid}.pr .mto thead{display:table-header-group}.pr .full.ta .pv{break-inside:avoid}
 .pr .mto tr.sub td.r{padding-right:6px}.pr .mto tr.sub td{border-top:.6px solid #c9d3e6}
+
+/* ---- sidebar dokumen, pindah dokumen, cetak sekaligus ---- */
+.nf{position:relative}.nf>.ni{padding-right:34px}
+.nt{position:absolute;right:6px;top:50%;display:grid;place-items:center;width:26px;height:26px;margin-top:-13px;border:0;border-radius:8px;background:none;color:#64748b;cursor:pointer}.nt:hover{background:#e9eef8;color:var(--ink)}
+.nt:before{content:"";width:6px;height:6px;margin-right:2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}.nf.op .nt:before{margin:-3px 0 0;transform:rotate(45deg)}
+.nd{display:flex;flex-direction:column;gap:1px;margin:1px 0 6px 18px;padding-left:10px;border-left:2px solid var(--gb,#e6edff)}
+.nl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:5px 9px;border-radius:8px;color:#334155;font-size:12.5px;line-height:1.3;text-decoration:none}
+.nl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.nl small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--mute)}.nl small:empty{display:none}
+.nl:hover{background:#f1f5fb;color:var(--ink)}.nl.on{background:var(--gb,#e8efff);color:var(--navy)}.nl.on b{color:var(--gc,var(--blue))}.nl.nw{color:var(--blue);font-weight:600}
+.sd{width:7px;height:7px;border-radius:50%;background:#f59e0b}.sd.ok{background:#22c55e}.nd .ne{padding:6px 9px;font-size:12px;color:var(--mute)}
+.sw{display:inline-flex;gap:4px}.sw .btn{width:30px;padding:4px 0;font-size:16px;line-height:1}.sw .btn:not([href]){opacity:.35;pointer-events:none}
+input[type=checkbox]{flex:none;width:17px;height:17px;margin:0;padding:0;border:0;background:none;accent-color:var(--blue);cursor:pointer}input[type=checkbox]:hover{background:none}
+.lt{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0 0 12px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px}
+.lt label{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}.lt #skn{color:var(--mute)}.lt .sp{flex:1}#skp:disabled{cursor:not-allowed}
+.rw{position:relative;border-bottom:1px solid #eef1f7}.rw:last-child{border:0}.rw .row{border:0}.rw:has(input:checked) .row{background:#f2f6ff}
+.rw .ck{position:absolute;left:22px;top:0;bottom:0;z-index:1;display:flex;align-items:center;margin:0}.rows .rh,.rows .row{padding-left:60px}
+@media(max-width:900px){.rw .ck{top:15px;bottom:auto;left:16px}.rows .row{padding-left:46px}}
+#pp{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(11,31,77,.4)}.ppb{display:grid;gap:12px;justify-items:center;width:min(360px,88vw);padding:22px;border-radius:16px;background:#fff;box-shadow:0 24px 50px -20px rgba(11,31,77,.6);text-align:center}
+.ppr{width:100%;height:6px;border-radius:4px;background:var(--tint);overflow:hidden}.ppr i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .2s}
+#bp{display:none}body.bp #bp{display:block;padding:28px 16px 110px;overflow-x:auto}body.bp .shell{display:none!important}body.pv.bp{background:#d5dbe7}
+.bdoc+.bdoc{margin-top:22px}body.pv.bp .bdoc.one .doc{min-height:calc(1123px/var(--zd,1))}body.pv.bp.ls .bdoc.one .doc{min-height:calc(794px/var(--zd,1))}
+@media print{#pp,#bpbar{display:none!important}body.bp,body.pv.bp{background:#fff!important}body.bp #bp{padding:0;overflow:visible}.bdoc{margin:0!important;break-after:page}.bdoc:last-child{break-after:auto}}
 </style></head><body>
 <div id="busy"></div><div class="mbar"><button id="mb" aria-label="Menu">☰</button>Formulir Engineering</div><div class="scrim" id="sc"></div>
-<div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari formulir  ( / )"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
-<main class="main"><div class="wrap" id="app"></div></main></div><div id="msg"></div>
+<div class="shell"><aside class="side"><a class="brand" href="#/"><img id="lg" alt="Murinda"></a><div class="sr"><input id="q" type="search" placeholder="Cari form / nomor dokumen"></div><nav id="nav"></nav><div class="sf"><small id="conn"></small></div></aside>
+<main class="main"><div class="wrap" id="app"></div></main></div><div id="msg"></div><div id="pp" hidden><div class="ppb"><b id="ppt"></b><div class="ppr"><i id="ppi"></i></div><button class="btn sm" id="ppx">Batal</button></div></div>
 <script>
 'use strict';
 /* Alamat layanan penyimpanan data (berakhiran /exec). */
@@ -417,11 +439,11 @@ const days = (a, b) => { const x = Date.parse(a), y = Date.parse(b); return (isN
 /* ---- API (Google Apps Script) / mode demo ---- */
 const LS = 'msb_demo_v1';
 const demo = () => JSON.parse(localStorage.getItem(LS) || '{}');
-async function api(fn, args = []) {
+async function api(fn, args = [], quiet) {
   if (!API_URL) return demoApi(fn, args);
-  busy(1);
+  if (!quiet) busy(1);
   try { const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn, args }) });   // text/plain: tanpa preflight CORS
-    const j = await r.json(); if (!j.ok) throw new Error(j.error); return j.data; } finally { busy(-1); }
+    const j = await r.json(); if (!j.ok) throw new Error(j.error); return j.data; } finally { if (!quiet) busy(-1); }
 }
 let pend = 0; const busy = d => { pend += d; const b = $('#busy'); if (b) b.classList.toggle('on', pend > 0); };
 function demoApi(fn, a) {
@@ -585,7 +607,7 @@ function formView(f) {
   const logo = LOGO_SRC.length > 200 ? `<img src="${LOGO_SRC}" alt="">` : '';
   const mb = 'font:500 7pt \"Plus Jakarta Sans\",Arial,sans-serif;color:#7b8498;vertical-align:top;padding-top:2.2mm';
   $('#pgs').textContent = '@page{size:A4 ' + (f.land ? 'landscape' : 'portrait') + ';margin:8mm;@bottom-right{content:\"Halaman \" counter(page) \" dari \" counter(pages);text-align:right;' + mb + '}}'; document.body.classList.toggle('ls', !!f.land);
-  $('#app').innerHTML = `<div class="act no-print"><a class="bk" href="#/f/${f.id}">Daftar ${esc(f.id)}</a><span class="rn" id="rn"></span><span class="chip" id="st"><i></i><em></em></span><span class="sp"></span><button class="btn" id="pv">Pratinjau</button><button class="btn" onclick="print()">Cetak / PDF</button>${S.id ? '<button class="btn dng" id="rm">Hapus</button>' : ''}<button class="btn pri" id="sv">Simpan</button></div><div class="kpi no-print" id="tt" hidden></div><div class="doc"><div class="kop"><div class="k1"><img src="${LOGO_SRC}" alt=""></div><h1>${esc(f.title)}</h1><div class="idn"><div><span>Nomor</span><b>${esc(f.code)}</b></div><div><span>Revisi</span><b>${esc(String(f.rev).replace(/^R\.?\s*/i, ""))}</b></div></div></div>
+  $('#app').innerHTML = `<div class="act no-print"><a class="bk" href="#/f/${f.id}">Daftar ${esc(f.id)}</a><span class="rn" id="rn"></span><span class="sw"><a class="btn sm" id="pvd">‹</a><a class="btn sm" id="nxd">›</a></span><span class="chip" id="st"><i></i><em></em></span><span class="sp"></span><button class="btn" id="pv">Pratinjau</button><button class="btn" onclick="print()">Cetak / PDF</button>${S.id ? '<button class="btn dng" id="rm">Hapus</button>' : ''}<button class="btn pri" id="sv">Simpan</button></div><div class="kpi no-print" id="tt" hidden></div><div class="doc"><div class="kop"><div class="k1"><img src="${LOGO_SRC}" alt=""></div><h1>${esc(f.title)}</h1><div class="idn"><div><span>Nomor</span><b>${esc(f.code)}</b></div><div><span>Revisi</span><b>${esc(String(f.rev).replace(/^R\.?\s*/i, ""))}</b></div></div></div>
   <div class="fg"><div${f.z ? ' class="s3"' : ''}><label>${esc(f.noLabel)}</label><input data-k="no_dok" placeholder="Otomatis" value="${esc(S.v.no_dok)}"></div><div${f.z ? ' class="s2"' : ''}><label>${esc(f.dateLabel)}</label><input type="date" data-k="tanggal" value="${esc(S.v.tanggal)}"></div>
   <div class="stf${f.z ? ' s1' : ''}"><label>Status</label><select data-k="status"><option${S.v.status === 'Draft' ? ' selected' : ''}>Draft</option><option${S.v.status === 'Final' ? ' selected' : ''}>Final</option></select></div>${hd}</div>${rest}
   <div class="sg">${f.sign.map((s, i) => { const nk = 'ttd' + (i + 1) + '_nama', pj = f.signJab ? String(S.v[nk] || '').split('\n') : null;   // signJab: jabatan bisa diisi; disimpan di kolom nama yang sama (nama + baris baru + jabatan), jadi tidak perlu kolom baru di Google Sheet
@@ -601,9 +623,18 @@ const homeH = q => { q = q.toLowerCase(); const ld = Object.keys(DS).length > 0,
 const tbH = () => { const k = Object.keys(DS).length > 0, v = Object.values(DS), c = (n, l) => `<div><b>${n}</b><small>${l}</small></div>`; return c(SC.forms.length, 'Formulir') + c(k ? fmt(v.reduce((a, b) => a + num0(b), 0)) : '–', 'Dokumen tersimpan') + c(SC.groups.length, 'Kelompok formulir') + c(k ? v.filter(x => num0(x) > 0).length : '–', 'Formulir sudah terisi'); };
 const recH = () => { const r = (lsGet('msb_recent') || []).map(fmOf).filter(Boolean); return r.length ? `<div class="rc"><span>Terakhir dibuka</span>${r.map(f => `<a href="#/f/${f.id}" data-g="${SC.groups.indexOf(f.group)}"><b>${f.id}</b>${esc(f.title)}</a>`).join('')}</div>` : ''; };
 window.homeQ = v => { $('#q').value = v; navH(v); const g = $('#gs'); if (g) g.innerHTML = homeH(v); };
+function docsH(f, gi, cd) {
+  const s = sorted(f.id), nw = `<a class="nl nw" href="#/f/${f.id}/new">+ Dokumen baru</a>`;
+  if (!s) { if (!NXA.has(f.id)) { NXA.add(f.id); loadList(f.id, 1).catch(() => { NXF.add(f.id); navRe(); }); } return `<div class="nd" data-g="${gi}">${nw}<div class="ne">${NXF.has(f.id) ? 'Gagal memuat daftar' : 'Memuat…'}</div></div>`; }
+  const rv = s.slice().reverse(), L = rv.slice(0, 25), c = cd && rv.find(r => r.ID === cd); if (c && !L.includes(c)) L.push(c);
+  return `<div class="nd" data-g="${gi}">${nw}${L.map(r => `<a class="nl${r.ID === cd ? ' on' : ''}" href="#/f/${f.id}/${esc(r.ID)}"><b>${esc(r.no_dok || r.ID)}</b><i class="sd${r.status === 'Final' ? ' ok' : ''}" title="${esc(r.status)}"></i><small>${esc(dsc(f, r))}</small></a>`).join('')}${s.length > L.length ? `<a class="nl nw" href="#/f/${f.id}">Lihat semua ${s.length} dokumen →</a>` : ''}</div>`;
+}
 function navH(q, cur) {
-  q = (q || '').toLowerCase();
-  $('#nav').innerHTML = `<a class="ni hm${cur ? '' : ' on'}" href="#/">Beranda</a>` + SC.groups.map((g, gi) => { const L = SC.forms.filter(f => f.group === g && (f.title + f.code).toLowerCase().includes(q)); return L.length ? `<div class="ng">${esc(g)}</div>` + L.map(f => `<a class="ni${f.id === cur ? ' on' : ''}" data-g="${gi}" href="#/f/${f.id}" title="${esc(f.title)}"><b>${f.id}</b><span>${esc(f.title)}</span></a>`).join('') : ''; }).join('');
+  q = (q || '').toLowerCase(); const cd = location.hash.split('/')[3];
+  const hit = q ? SC.forms.flatMap(f => (sorted(f.id) || []).filter(r => ((r.no_dok || '') + ' ' + dsc(f, r)).toLowerCase().includes(q)).map(r => [f, r])).slice(0, 20) : [];
+  $('#nav').innerHTML = `<a class="ni hm${cur ? '' : ' on'}" href="#/">Beranda</a>` +
+    (hit.length ? `<div class="ng">Dokumen</div><div class="nd" style="border:0;margin-left:0;padding:0">${hit.map(([f, r]) => `<a class="nl" data-g="${SC.groups.indexOf(f.group)}" href="#/f/${f.id}/${esc(r.ID)}"><b>${esc(r.no_dok)}</b><i class="sd${r.status === 'Final' ? ' ok' : ''}"></i><small>${f.id} · ${esc(dsc(f, r))}</small></a>`).join('')}</div>` : '') +
+    SC.groups.map((g, gi) => { const L = SC.forms.filter(f => f.group === g && (f.title + f.code).toLowerCase().includes(q)); return L.length ? `<div class="ng">${esc(g)}</div>` + L.map(f => { const op = f.id in NO ? NO[f.id] : f.id === cur; return `<div class="nf${op ? ' op' : ''}"><a class="ni${f.id === cur ? ' on' : ''}" data-g="${gi}" href="#/f/${f.id}" title="${esc(f.title)}"><b>${f.id}</b><span>${esc(f.title)}</span></a><button class="nt" data-nx="${f.id}" aria-expanded="${op}" aria-label="Dokumen ${f.id}" title="Tampilkan / sembunyikan dokumen"></button></div>` + (op ? docsH(f, gi, cd) : ''); }).join('') : ''; }).join('');
 }
 function paintScore() { if (!S.f.score) return; S.f.score.items.forEach(it => { const e = $(`[data-nilai="${it.k}"]`); if (e) e.textContent = S.v[it.k + '_s'] === '' ? '' : fmt(S.v[it.k + '_s']); }); }
 
@@ -630,26 +661,33 @@ document.addEventListener('click', async ev => {
       const t0 = e.textContent; e.disabled = true; e.textContent = 'Menyimpan…';
       try {
         recalc(); const fid = S.f.id, r = await api('save', [fid, { id: S.id, v: S.v, t: S.t }]); S.id = r.id; S.v.no_dok = r.no_dok; S.dirty = 0;
-        DC[fid + '/' + r.id] = J({ id: r.id, v: S.v, t: S.t }); history.replaceState(null, '', '#/f/' + fid + '/' + r.id);
+        DC[fid + '/' + r.id] = J({ id: r.id, v: S.v, t: S.t }); history.replaceState(null, '', '#/f/' + fid + '/' + r.id); LH = location.hash;
         toast('Tersimpan: ' + r.no_dok); formView(S.f); loadList(fid).then(buildSug).catch(() => {});
       } finally { e.disabled = false; e.textContent = t0; }
-    } else if (e.id === 'rm' && confirm('Hapus dokumen ini?')) { const fid = S.f.id, id = S.id; await api('remove', [fid, id]); delete DC[fid + '/' + id]; if (LC[fid]) LC[fid] = LC[fid].filter(r => r.ID !== id); toast('Dihapus'); location.hash = '#/f/' + S.f.id; }
+    } else if (e.id === 'rm' && confirm('Hapus dokumen ini?')) { const fid = S.f.id, id = S.id; await api('remove', [fid, id]); delete DC[fid + '/' + id]; if (LC[fid]) LC[fid] = LC[fid].filter(r => r.ID !== id); toast('Dihapus'); S.dirty = 0; location.hash = '#/f/' + S.f.id; }
   } catch (err) { toast('Gagal: ' + err.message); }
 });
 
 let DS = {}, RT = 0; const LC = {}, DC = {}, W = {}, J = o => JSON.parse(JSON.stringify(o));
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const listRows = fid => LC[fid] || (LC[fid] = lsGet('msb_l_' + fid));
-async function loadList(fid) { const r = await api('list', [fid]); LC[fid] = r; lsSet('msb_l_' + fid, r); return r; }
+async function loadList(fid, quiet) { const r = await api('list', [fid], quiet); LC[fid] = r; lsSet('msb_l_' + fid, r); listChanged(fid); return r; }
 function listView(f, rows) {
   const cols = f.lst.map(k => f.fields.find(x => x.k === k)).filter(Boolean);
-      $('#app').innerHTML = `<div class="head"><a class="bk" href="#/">Beranda</a><div class="ttl"><span class="ic">${f.id}</span><div><h2>${esc(f.title)}</h2><small>${esc(f.code)}</small></div></div><a class="btn pri add" href="#/f/${f.id}/new">Dokumen baru</a></div>${rows && rows.length > 6 ? '<input id="lq" class="lq" type="search" placeholder="Cari dokumen">' : ''}
-      ${!rows ? '<div class="empty">Memuat daftar…</div>' : rows.length ? `<div class="rows" style="--n:${cols.length}"><div class="rh"><span>No. Dokumen</span><span>Status</span><span>Tanggal</span>${cols.map(c => `<span>${esc(c.l)}</span>`).join('')}</div>${rows.map(r => `<a class="row" href="#/f/${f.id}/${esc(r.ID)}"><b>${esc(r.no_dok)}</b><span class="st${r.status === 'Final' ? ' ok' : ''}">${esc(r.status)}</span><span>${esc(r.tanggal)}</span>${cols.map(c => `<span>${esc(r[c.k])}</span>`).join('')}</a>`).join('')}</div>` : `<div class="empty"><b>Belum ada dokumen</b><p>Buat dokumen pertama untuk formulir ini.</p><a class="btn pri add" href="#/f/${f.id}/new">Dokumen baru</a></div>`}`;
+  if (SEL.f !== f.id) SEL = { f: f.id, s: new Set() };
+  if (rows) { const ok = new Set(rows.map(r => r.ID)); [...SEL.s].forEach(i => ok.has(i) || SEL.s.delete(i)); }
+  $('#app').innerHTML = `<div class="head"><a class="bk" href="#/">Beranda</a><div class="ttl"><span class="ic">${f.id}</span><div><h2>${esc(f.title)}</h2><small>${esc(f.code)}</small></div></div><a class="btn pri add" href="#/f/${f.id}/new">Dokumen baru</a></div>${rows && rows.length > 6 ? '<input id="lq" class="lq" type="search" placeholder="Cari dokumen">' : ''}
+  ${rows && rows.length ? '<div class="lt no-print"><label><input type="checkbox" id="ska"> Pilih semua</label><span id="skn"></span><span class="sp"></span><button class="btn pri" id="skp" disabled>Cetak terpilih</button></div>' : ''}
+  ${!rows ? '<div class="empty">Memuat daftar…</div>' : rows.length ? `<div class="rows" style="--n:${cols.length}"><div class="rh"><span>No. Dokumen</span><span>Status</span><span>Tanggal</span>${cols.map(c => `<span>${esc(c.l)}</span>`).join('')}</div>${rows.map(r => `<div class="rw"><label class="ck" title="Pilih untuk dicetak"><input type="checkbox" data-pk="${esc(r.ID)}"${SEL.s.has(r.ID) ? ' checked' : ''} aria-label="Pilih ${esc(r.no_dok)}"></label><a class="row" href="#/f/${f.id}/${esc(r.ID)}"><b>${esc(r.no_dok)}</b><span class="st${r.status === 'Final' ? ' ok' : ''}">${esc(r.status)}</span><span>${esc(r.tanggal)}</span>${cols.map(c => `<span>${esc(r[c.k])}</span>`).join('')}</a></div>`).join('')}</div>` : `<div class="empty"><b>Belum ada dokumen</b><p>Buat dokumen pertama untuk formulir ini.</p><a class="btn pri add" href="#/f/${f.id}/new">Dokumen baru</a></div>`}`;
+  selPaint();
 }
 function openDoc(f, d) { S = newDoc(f, ''); S.id = d.id; Object.assign(S.v, d.v); f.tables.forEach(T => { const r = d.t && d.t[T.k]; if (r && r.length) S.t[T.k] = r.map(x => Object.assign(blankRow(T), x)); else if (T.rows) S.t[T.k] = []; }); }   // tabel bawaan yang barisnya sudah dihapus tidak diisi ulang
 
 async function route() {
-  document.body.classList.remove('nv'); if (document.body.classList.contains('pv')) pvOff(); navH(($('#q') || {}).value, location.hash.split('/')[2]);
+  if (BP) bpClose(1); if (BPC) BPC.stop = 1;
+  if (S && S.dirty && location.hash !== LH && !confirm('Perubahan pada dokumen ini belum disimpan. Pindah dan buang perubahan?')) { history.replaceState(null, '', LH); return; }
+  LH = location.hash; NS = 1;
+  document.body.classList.remove('nv'); if (document.body.classList.contains('pv')) pvOff(); navH(($('#q') || {}).value, location.hash.split('/')[2]); scrollNav();
   const my = ++RT, p = location.hash.replace(/^#\/?/, '').split('/'); S = null; document.body.classList.toggle('home', p[0] !== 'f'); if (p[0] === 'f' && p[1]) lsSet('msb_recent', [p[1]].concat((lsGet('msb_recent') || []).filter(x => x !== p[1])).slice(0, 5));
   try {
     if (p[0] !== 'f') {
@@ -658,7 +696,7 @@ async function route() {
       return;
     }
     const f = fmOf(p[1]); if (!f) { location.hash = '#/'; return; }
-    if (!p[2]) { listView(f, listRows(f.id)); const rows = await loadList(f.id); if (my === RT) listView(f, rows); return; }      // daftar: cache dulu, segarkan di belakang
+    if (!p[2]) { listView(f, listRows(f.id)); const rows = await loadList(f.id); if (my === RT && !BPC) listView(f, rows); return; }      // daftar: cache dulu, segarkan di belakang
     if (p[2] === 'new') {                                                                                                     // dokumen baru: langsung tampil
       S = newDoc(f, ''); formView(f);
       api('next', [f.id]).then(n => { if (my === RT && S && !S.id && !S.v.no_dok) { S.v.no_dok = n.no_dok; const i = $('[data-k=no_dok]'); if (i) i.value = n.no_dok; paintBar(); } }).catch(() => {});
@@ -717,6 +755,7 @@ function fitPage(pw, ph) {
   probe.remove(); doc.style.width = doc.style.padding = doc.style.margin = '';
 }
 function endPrint() {
+  if (BP) return;
   $$('[data-eh]').forEach(x => { x.hidden = false; delete x.dataset.eh; });
   if (T0) { document.title = T0; T0 = ''; }
   $$('[data-pv]').forEach(x => { x.previousElementSibling.hidden = false; x.remove(); });
@@ -732,6 +771,8 @@ function paintBar() {
   $('.act').style.setProperty('--pc', pc + '%'); $('.act').title = 'Terisi ' + n + ' dari ' + els.length + ' kolom (' + pc + '%)';
   const st = $('#st'); st.className = 'chip' + (S.dirty ? ' d' : ''); st.lastChild.textContent = S.dirty ? 'Belum disimpan' : S.id ? 'Tersimpan' : 'Draft baru';
   $('#rn').textContent = S.v.no_dok || 'Nomor otomatis';
+  { const q = S.id && sorted(S.f.id), i = q ? q.findIndex(r => r.ID === S.id) : -1;
+    [['#pvd', q && q[i - 1], 'Sebelumnya'], ['#nxd', q && q[i + 1], 'Berikutnya']].forEach(([k, r, t]) => { const a = $(k); if (!a) return; if (i >= 0 && r) { a.href = '#/f/' + S.f.id + '/' + r.ID; a.title = t + ': ' + r.no_dok; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.title = t; a.setAttribute('aria-disabled', 'true'); } }); }
   const t = S.f.fields.find(x => x.em && x.t === 'num') || S.f.fields.find(x => x.t === 'num' && x.calc && /^S\(/.test(x.calc)), v = S.f.score ? ['Skor total', S.v.skor_total] : t ? [t.l, S.v[t.k]] : null, tt = $('#tt');
   tt.hidden = !v; if (v) tt.innerHTML = '<small>' + esc(v[0]) + '</small><b>' + fmt(v[1] || 0, t && t.dp) + '</b>';
 }
@@ -747,10 +788,10 @@ addEventListener('keydown', ev => {
 });
 addEventListener('beforeunload', ev => { if (S && S.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 document.addEventListener('click', ev => { if (ev.target.closest('#mb')) document.body.classList.toggle('nv'); else if (ev.target.closest('.side a,#sc')) document.body.classList.remove('nv'); });
-document.addEventListener('input', ev => { if (ev.target.id !== 'lq') return; const q = ev.target.value.toLowerCase(); $$('.row').forEach(r => r.hidden = !r.textContent.toLowerCase().includes(q)); });
+document.addEventListener('input', ev => { if (ev.target.id !== 'lq') return; const q = ev.target.value.toLowerCase(); $$('.rw').forEach(r => r.hidden = !r.textContent.toLowerCase().includes(q)); selPaint(); });
 function pvOn() { if (!S) return; fitPrint(); document.body.classList.add('pv'); scrollTo(0, 0); }
 function pvOff() { endPrint(); document.body.classList.remove('pv'); }
-addEventListener('afterprint', () => document.body.classList.remove('pv'));
+addEventListener('afterprint', () => { if (!BP) document.body.classList.remove('pv'); });
 /* ---- saran isian: nama perusahaan dari dokumen tersimpan di spreadsheet, fasilitas dari daftar standar ---- */
 const PARTY = ['ENG-17', 'ENG-18', 'ENG-19', 'PC-4', 'PC-31'], SGK = { nama: 'nama', lingkup: 'lingkup', jenis: 'lingkup', material: 'material', alat: 'alat' };
 const FAS = [["Plasma CNC - Wuxi Hualian GS/Z117000D","",1],["Laser CNC - Oree FM 3015 (1.500 W)","",1],["CNC Ficep Gemini","",1],["Drilling AKS-RM32100 & Milling Wetzel","",1],["Welding Machine GMAW","",16],["Mixer Beton - Tiger GT-425 L","",2],["Vibrator & Sub-Vibrator Beton (manual)","",1],["Crane Demag (Overhead)",25.0,2],["Crane Hitachi (Gantry)",5.0,4],["Timbangan Smartload / Digital",50.0,2],["Bending - Murai",500.0,1],["Messer Griesheim Statosec","",1],["CNC Gantry Multi Torch - Iwatani","",1],["Elcometer 456","",1],["Glossmeter Amitari","",1],["Ultrasonic Flaw Detector","",2],["Yoke MT","",1]];
@@ -823,5 +864,58 @@ document.addEventListener('change', async ev => {
   addEventListener('scroll', ev => { if (cur && !pop.contains(ev.target)) place(); }, true); addEventListener('resize', place);
   addEventListener('hashchange', shut); addEventListener('beforeprint', shut);
 })();
+/* ---- pindah dokumen cepat & cetak sekaligus ---- */
+let LH = location.hash, SEL = { f: '', s: new Set() }, BP = null, BPC = null, NS = 0, WA = 0; const NO = {}, NXA = new Set(), NXF = new Set(), SRT = new WeakMap();
+const cmpNo = (a, b) => String(a.no_dok || '').localeCompare(String(b.no_dok || ''), undefined, { numeric: true });
+const sorted = fid => { const R = listRows(fid); if (!R) return null; let q = SRT.get(R); if (!q) SRT.set(R, q = R.slice().sort(cmpNo)); return q; };
+const dsc = (f, r) => f.lst.map(k => r[k]).filter(x => x !== '' && x != null).slice(0, 2).join(' · ');
+const navRe = () => navH(($('#q') || {}).value, location.hash.split('/')[2]);
+function scrollNav() { const o = $('#nav .nl.on'); if (o) { o.scrollIntoView({ block: 'nearest' }); NS = 0; } }
+function listChanged(fid) { try { if (S && S.f.id === fid && $('#st')) paintBar(); navRe(); if (NS && fid === location.hash.split('/')[2]) scrollNav(); } catch (e) {} }
+async function warmAll() { if (WA) return; WA = 1; for (const f of SC.forms) { if (listRows(f.id)) continue; try { await loadList(f.id, 1); } catch (e) {} } }
+$('#q').addEventListener('focus', warmAll); { const h0 = window.homeQ; window.homeQ = v => { warmAll(); h0(v); }; }
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('.nt');
+  if (t) { const id = t.dataset.nx; NO[id] = !(id in NO ? NO[id] : id === location.hash.split('/')[2]); navRe(); }
+  else if (ev.target.closest('#skp')) { const m = new Map((listRows(SEL.f) || []).map(r => [r.ID, r])); batchPrint(SEL.f, [...SEL.s].filter(i => m.has(i)).sort((a, b) => cmpNo(m.get(a), m.get(b)))); }
+  else if (ev.target.closest('#bpx')) bpClose(); else if (ev.target.closest('#bpp')) print(); else if (ev.target.closest('#ppx') && BPC) BPC.stop = 1;
+});
+function selPaint() {
+  const a = $('#ska'); if (!a) return; const vis = $$('input[data-pk]').filter(b => !b.closest('.rw').hidden), vs = vis.filter(b => b.checked).length, n = SEL.s.size, p = $('#skp');
+  a.checked = vis.length > 0 && vs === vis.length; a.indeterminate = vs > 0 && vs < vis.length;
+  $('#skn').textContent = n ? n + ' dokumen dipilih' : 'Pilih dokumen untuk dicetak sekaligus'; p.disabled = !n; p.textContent = n ? 'Cetak ' + n + ' dokumen' : 'Cetak terpilih';
+}
+document.addEventListener('change', ev => {
+  const e = ev.target;
+  if (e.id === 'ska') $$('input[data-pk]').forEach(b => { if (!b.closest('.rw').hidden) { b.checked = e.checked; b.checked ? SEL.s.add(b.dataset.pk) : SEL.s.delete(b.dataset.pk); } });
+  else if (e.dataset && e.dataset.pk) e.checked ? SEL.s.add(e.dataset.pk) : SEL.s.delete(e.dataset.pk); else return;
+  selPaint();
+});
+function bpClose(keep) { if (!BP) return; const b = BP; BP = null; $('#bp').remove(); $('#bpbar').remove(); document.title = b.t; document.body.classList.remove('bp', 'pv', 'pr', 'one'); if (!keep) scrollTo(0, b.y); }
+async function batchPrint(fid, ids) {
+  const f = fmOf(fid), n = ids.length; if (!f || !n || BPC || BP) return;
+  const rows = new Map((listRows(fid) || []).map(r => [r.ID, r])), h0 = location.hash, y = scrollY, ov = $('#pp'), out = [], D = {}, c = BPC = { stop: 0 };
+  const pg = (t, k) => { $('#ppt').textContent = t; $('#ppi').style.width = Math.round(k * 100) + '%'; };
+  ov.hidden = false; pg('Mengambil data dokumen…', 0);
+  try {
+    let done = 0, nx = 0;
+    const work = async () => { while (nx < n && !c.stop) { const id = ids[nx++], r = rows.get(id), k = fid + '/' + id, ch = DC[k]; D[id] = ch && ch.diubah && r && ch.diubah === r.diubah ? ch : await api('get', [fid, id], 1); DC[k] = J(D[id]); pg('Mengambil data dokumen ' + (++done) + ' / ' + n, done / n / 2); } };
+    await Promise.all([work(), work(), work(), work()]);
+    for (let i = 0; i < n && !c.stop; i++) {
+      pg('Menyusun halaman ' + (i + 1) + ' / ' + n, .5 + (i + 1) / n / 2); await new Promise(r => setTimeout(r, 0));
+      openDoc(f, D[ids[i]]); formView(f); fitPrint();   // memakai pas-A4 yang sama dengan cetak satuan
+      const d = $('.doc').cloneNode(true); d.querySelectorAll('[data-eh],input[hidden],textarea[hidden],select[hidden]').forEach(x => x.remove()); d.querySelectorAll('[data-pv]').forEach(x => x.removeAttribute('data-pv'));
+      out.push([d.outerHTML, document.body.classList.contains('one')]); endPrint();
+    }
+  } catch (err) { c.stop = 1; toast('Gagal menyiapkan cetak: ' + err.message); }
+  S = null; endPrint(); BPC = null; ov.hidden = true;
+  if (location.hash === h0) { listView(f, listRows(fid)); scrollTo(0, y); }
+  if (c.stop || !out.length) return;
+  const bp = document.createElement('div'), bar = document.createElement('div'); bp.id = 'bp'; bar.id = 'bpbar'; bar.className = 'pvbar no-print';
+  bp.innerHTML = out.map(o => `<section class="bdoc${o[1] ? ' one' : ''}">${o[0]}</section>`).join('');
+  bar.innerHTML = `<button class="bk" id="bpx">Kembali ke daftar</button><button class="btn pri" id="bpp">Cetak / PDF (${out.length} dokumen)</button>`;
+  document.body.append(bp, bar); BP = { y, t: document.title }; document.title = f.id + ' - ' + out.length + ' dokumen';
+  document.body.classList.add('bp', 'pv', 'pr'); scrollTo(0, 0); setTimeout(() => { try { print(); } catch (e) {} }, 350);
+}
 addEventListener('hashchange', route); route();
 </script></body></html>
